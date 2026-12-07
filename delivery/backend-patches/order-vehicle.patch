@@ -1,0 +1,19 @@
+--- app/Order.php
++++ app/Order.php
+@@ -1111,7 +1111,7 @@
+    {
+       $row =  Order::join('store', 'orders.store_id', '=', 'store.id')
+          ->leftjoin('delivery_boys', 'orders.dboy', '=', 'delivery_boys.id')
+-         ->select('store.name as store', 'orders.*', 'delivery_boys.name as dboy_name', 'delivery_boys.phone as dboy_phone', 'delivery_boys.lat as dlat', 'delivery_boys.lng as dlng', 'store.lat as slat', 'store.lng as slng', 'store.whatsapp as wno', 'store.chat')
++         ->select('store.name as store', 'orders.*', 'delivery_boys.name as dboy_name', 'delivery_boys.phone as dboy_phone', 'delivery_boys.v_type as dboy_vehicle', 'delivery_boys.lat as dlat', 'delivery_boys.lng as dlng', 'store.lat as slat', 'store.lng as slng', 'store.whatsapp as wno', 'store.chat')
+          ->where('orders.id', $_GET['order_id'])
+          ->first();
+ 
+@@ -1129,6 +1129,7 @@
+          'st'        => $row->status,
+          'dboy'      => $row->dboy_name,
+          'dboy_phone' => $row->dboy_phone,
++         'dboy_vehicle' => $row->dboy_vehicle,
+          'order'      => $row,
+          'lat'        => $row->dlat,
+          'lng'        => $row->dlng,

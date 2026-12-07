@@ -1,0 +1,4 @@
+storeFile=../../signing/jalate-user-release.jks
+storePassword=TU_STORE_PASSWORD
+keyPassword=TU_KEY_PASSWORD
+keyAlias=TU_ALIAS

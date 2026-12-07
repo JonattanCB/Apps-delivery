@@ -1,0 +1,9 @@
+00:00 +0: loading /private/tmp/dtodo-release-workspace/user/test/storage_security_test.dart
+00:00 +0: /private/tmp/dtodo-release-workspace/user/test/auth_session_test.dart: Una sesión antigua sin token no aparece conectada ni elimina el carrito
+00:00 +1: /private/tmp/dtodo-release-workspace/user/test/auth_session_test.dart: Pedidos, cambios de cuenta y subida de foto envían el token
+00:00 +2: /private/tmp/dtodo-release-workspace/user/test/auth_session_test.dart: signup conserva sesión antes de consultar carrito y después de reabrir
+00:00 +3: /private/tmp/dtodo-release-workspace/user/test/auth_session_test.dart: login conserva sesión antes de consultar carrito y después de reabrir
+00:00 +4: /private/tmp/dtodo-release-workspace/user/test/auth_session_test.dart: Registro pendiente de verificación no inicia sesión
+00:00 +5: /private/tmp/dtodo-release-workspace/user/test/storage_security_test.dart: El token heredado se migra al almacén seguro y no queda en preferencias
+00:00 +6: /private/tmp/dtodo-release-workspace/user/test/storage_security_test.dart: Una reinstalación no recupera una sesión huérfana del Keychain
+00:00 +7: All tests passed!

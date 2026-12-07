@@ -1,0 +1,4 @@
+storeFile=../../signing/dtodo-delivery-upload.jks
+storePassword=TU_STORE_PASSWORD
+keyPassword=TU_KEY_PASSWORD
+keyAlias=upload

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="#F7FAF3"/>
+  <circle cx="205" cy="250" r="145" fill="#B7D600"/>
+  <path d="M115 232l90-75 90 75h-25v118H140V232z" fill="#03451F" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M190 292v-62c0-17 22-17 22 0v40c5-17 23-16 23 2 5-15 22-12 22 4 8-12 24-5 24 10v25c0 31-19 50-45 50-22 0-38-16-53-34l-28-37c-11-15 7-29 19-17z" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, sans-serif" font-weight="700" fill="#03451F">
+    <text x="390" y="215" font-size="64">De todo, directo</text>
+    <text x="390" y="285" font-size="64">a tu puerta.</text>
+  </g>
+  <text x="395" y="340" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="2" fill="#006B2D">DELIVERY HUANCAYO</text>
+</svg>

@@ -1,0 +1,47 @@
+--- app/Http/Controllers/Api/DboyController.php
++++ app/Http/Controllers/Api/DboyController.php
+@@ -256,6 +256,10 @@
+ 			return $this->otpFailureResponse($order, 'pickup', 'El pedido está en revisión. Contacta a soporte.');
+ 		}
+ 
++		if (!in_array((int) $order->status, [3, 4], true)) {
++			return response()->json(['error' => true, 'message' => 'El pedido ya no está en recojo ni en camino. Actualiza el detalle.'], 422);
++		}
++
+ 		if (!$order->isCashDeliveryOrder()) {
+ 			return response()->json([
+ 				'data' => true,
+@@ -310,7 +314,7 @@
+ 		$order->pickup_otp_failed_attempts = 0;
+ 		$order->status = 4;
+ 		$order->save();
+-		$order->notify($order->id);
++		$this->notifyDeliveryProgress($order);
+ 		$order->logOtpAttempt('pickup', true, [
+ 			'actor_type' => 'delivery',
+ 			'actor_id' => $dboy->id,
+@@ -664,6 +668,15 @@
+             $order->notify($order->id);
+         } catch (\Throwable $error) {
+             \Log::warning('Delivery assignment notification failed', ['order_id' => $order->id]);
++        }
++    }
++
++    protected function notifyDeliveryProgress(Order $order)
++    {
++        try {
++            $order->notify($order->id);
++        } catch (\Throwable $error) {
++            \Log::warning('Delivery progress notification failed', ['order_id' => $order->id]);
+         }
+     }
+ 
+@@ -885,7 +898,7 @@
+ 			$order->save();
+ 		}
+ 
+-		$order->notify($order->id);
++		$this->notifyDeliveryProgress($order);
+ 
+ 		return response()->json([
+ 			'data' => true,

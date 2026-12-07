@@ -1,0 +1,10 @@
+Cookies y almacenamiento de D’todo!
+Actualizado el 14 de noviembre de 2026.
+1. Aplicaciones móviles
+Las apps utilizan almacenamiento local para preferencias, idioma, carrito y datos necesarios para la navegación. Los tokens de sesión se guardan en el almacenamiento seguro del sistema. Puedes cerrar sesión para retirar las credenciales del dispositivo.
+2. Sitio web
+El sitio utiliza cookies de sesión y protección de formularios para autenticar cuentas, mantener el carrito y prevenir solicitudes no autorizadas. El navegador permite eliminar o bloquear cookies; algunas funciones pueden dejar de estar disponibles.
+3. Servicios externos
+Las funciones de mapas, notificaciones y pagos pueden usar identificadores o mecanismos propios de sus proveedores. Consulta la Política de privacidad de D’todo! para conocer las funciones que los utilizan. Las apps no incluyen redes de publicidad.
+4. Tus opciones
+Puedes cambiar las preferencias de avisos, retirar permisos del sistema, cerrar sesión o solicitar la eliminación de la cuenta desde Cuenta o la página /account-deletion del sitio oficial. Para consultas, utiliza Ayuda y soporte.

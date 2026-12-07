@@ -1,0 +1,49 @@
+FICHA DE PLAY STORE — APP USUARIO
+Idioma predeterminado: Español (Latinoamérica), es-419
+
+NOMBRE DE LA APP (26/30)
+D’todo! Delivery Huancayo
+
+DESCRIPCIÓN BREVE (77/80)
+Pide comida y productos de comercios de Huancayo, directo hasta tu puerta.
+
+DESCRIPCIÓN COMPLETA
+D’todo! conecta a usuarios de Huancayo con restaurantes y comercios locales para pedir comida y otros productos desde el celular.
+
+Explora categorías, descubre comercios cercanos, revisa productos y promociones, personaliza tu pedido y agrega tus favoritos al carrito. Antes de confirmar, podrás consultar el resumen, elegir la dirección y seleccionar las opciones de entrega y pago disponibles.
+
+Con D’todo! puedes:
+• Buscar restaurantes, tiendas y productos.
+• Consultar categorías, promociones y productos populares.
+• Personalizar productos y añadir indicaciones al pedido.
+• Elegir entrega a domicilio o recojo, cuando el comercio lo permita.
+• Programar la fecha y hora disponibles para tu pedido.
+• Consultar pedidos activos y tu historial.
+• Seguir el estado y revisar el detalle de cada pedido.
+• Calificar tu experiencia.
+• Administrar direcciones, perfil y preferencias de notificaciones.
+• Solicitar la eliminación de tu cuenta desde la aplicación.
+
+La disponibilidad de comercios, productos, cobertura, horarios, medios de pago y entrega depende de cada establecimiento y de tu ubicación en Huancayo.
+
+Permisos utilizados:
+• Ubicación: para ayudarte a seleccionar y confirmar una dirección de entrega. También puedes buscarla manualmente.
+• Cámara o selector de fotos: solo cuando decides actualizar la imagen de tu perfil.
+• Notificaciones: para recibir avisos opcionales relacionados con tus pedidos.
+
+D’todo! Delivery Huancayo: de todo, directo a tu puerta.
+
+VIDEO
+Opcional. No se incluye URL de YouTube.
+
+RECURSOS NO APLICABLES / OPCIONALES
+• Android XR: no aplica; la app está diseñada para teléfonos y tablets.
+• Computadoras de escritorio: opcional; no se incluyen capturas.
+
+DATOS QUE DEBEN COMPLETARSE EN PLAY CONSOLE
+• URL pública de política de privacidad del dominio definitivo.
+• URL pública de eliminación de cuenta del dominio definitivo.
+• Correo real de soporte.
+• Declaración de Seguridad de los datos y clasificación de contenido.
+• Credenciales de revisión funcionales si el contenido requiere iniciar sesión.
+

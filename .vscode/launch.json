@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "D’todo · medir rendimiento (profile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "${workspaceFolder}/user/lib/main.dart",
+      "cwd": "${workspaceFolder}/user",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "D’todo · usar app (release)",
+      "request": "launch",
+      "type": "dart",
+      "program": "${workspaceFolder}/user/lib/main.dart",
+      "cwd": "${workspaceFolder}/user",
+      "flutterMode": "release"
+    },
+    {
+      "name": "D’todo · desarrollo con hot reload (debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "${workspaceFolder}/user/lib/main.dart",
+      "cwd": "${workspaceFolder}/user",
+      "flutterMode": "debug"
+    }
+  ]
+}

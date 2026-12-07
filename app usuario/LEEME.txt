@@ -1,0 +1,13 @@
+PAQUETE DE FICHA PLAY STORE — D’todo! APP USUARIO
+
+1. Copia los textos de FICHA_PLAY_STORE.txt en Español (Latinoamérica), es-419.
+2. Sube 01-icono-app-512x512.png como icono de la app.
+3. Sube 02-grafico-funciones-1024x500.png como gráfico de funciones.
+4. Sube las imágenes de 03-capturas-telefono (mínimo 2; se incluyen 5).
+5. Sube las imágenes de 04-tablet-7-pulgadas (se incluyen 2).
+6. Sube las imágenes de 05-tablet-10-pulgadas (se incluyen 2).
+
+Todos los PNG están preparados sin canal alfa y dentro de los límites de Play Store.
+Las capturas provienen de las pruebas visuales reales de la app con datos simulados.
+No se incluyen video, Android XR ni capturas de escritorio porque no son necesarios para esta app móvil.
+

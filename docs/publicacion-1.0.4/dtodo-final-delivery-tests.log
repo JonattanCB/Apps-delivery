@@ -1,0 +1,107 @@
+00:00 +0: loading /private/tmp/dtodo-release-workspace/delivery/test/otp_recovery_test.dart
+00:00 +0: /private/tmp/dtodo-release-workspace/delivery/test/otp_recovery_test.dart: Respuesta perdida de recojo confirma el estado sin reenviar el código
+00:00 +1: /private/tmp/dtodo-release-workspace/delivery/test/otp_recovery_test.dart: Código rechazado conserva el estado y no se reenvía ni se oculta el error
+00:00 +2: /private/tmp/dtodo-release-workspace/delivery/test/otp_recovery_test.dart: Entrega confirmada con respuesta perdida no vuelve a pedir código ni cobro
+00:00 +3: /private/tmp/dtodo-release-workspace/delivery/test/otp_recovery_test.dart: Un error de servidor sin cambio confirmado no simula el recojo
+00:00 +4: /private/tmp/dtodo-release-workspace/delivery/test/otp_recovery_test.dart: Completar entrega solo con código OTP asume el total exacto a cobrar y limpia espacios
+00:00 +5: /private/tmp/dtodo-release-workspace/delivery/test/push_integration_test.dart: this app uses its own panel App ID, session identity and detaches on logout
+00:00 +6: /private/tmp/dtodo-release-workspace/delivery/test/push_integration_test.dart: logout while OS permission is pending never attaches the previous account
+00:00 +7: /private/tmp/dtodo-release-workspace/delivery/test/rider_regressions_test.dart: Una respuesta anterior no desconecta al repartidor y una carga correcta elimina Reintentar
+00:00 +8: /private/tmp/dtodo-release-workspace/delivery/test/rider_regressions_test.dart: Aceptar actualiza la lista y un snapshot atrasado no vuelve a ofrecer el pedido
+00:00 +9: /private/tmp/dtodo-release-workspace/delivery/test/rider_regressions_test.dart: Al volver de gestionar entrega no reaparece Aceptar pedido
+00:01 +10: /private/tmp/dtodo-release-workspace/delivery/test/rider_regressions_test.dart: Al volver de gestionar entrega no reaparece Aceptar pedido
+00:01 +11: /private/tmp/dtodo-release-workspace/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +12: /private/tmp/dtodo-release-workspace/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +13: /private/tmp/dtodo-release-workspace/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +14: /private/tmp/dtodo-release-workspace/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +15: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +16: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +17: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +18: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +19: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +20: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +21: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +22: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +23: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +24: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +25: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +26: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +27: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +28: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +29: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +30: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +31: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +32: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +33: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +34: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +35: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +36: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +37: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:04 +38: /private/tmp/dtodo-release-workspace/delivery/test/in_app_navigation_test.dart: El panel se expande y se reduce conservando el mapa y la navegación interna
+00:04 +39: /private/tmp/dtodo-release-workspace/delivery/test/in_app_navigation_test.dart: El panel se expande y se reduce conservando el mapa y la navegación interna
+00:04 +40: /private/tmp/dtodo-release-workspace/delivery/test/availability_and_bars_test.dart: Alertas y hojas oscurecen ambas barras hasta terminar de cerrar
+00:05 +41: /private/tmp/dtodo-release-workspace/delivery/test/availability_and_bars_test.dart: Alertas y hojas oscurecen ambas barras hasta terminar de cerrar
+00:05 +42: /private/tmp/dtodo-release-workspace/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:05 +43: /private/tmp/dtodo-release-workspace/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:05 +44: /private/tmp/dtodo-release-workspace/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:05 +45: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:06 +46: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:06 +47: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:06 +48: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:06 +49: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:06 +50: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:06 +51: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:07 +52: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:07 +53: /private/tmp/dtodo-release-workspace/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:07 +54: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +55: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +56: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +57: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +58: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +59: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +60: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:07 +61: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:08 +62: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:08 +63: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:08 +64: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:08 +65: /private/tmp/dtodo-release-workspace/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:08 +66: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:08 +67: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:08 +68: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:08 +69: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:08 +70: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:08 +71: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:08 +72: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +73: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +74: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +75: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +76: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +77: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +78: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +79: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +80: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +81: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +82: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:09 +83: /private/tmp/dtodo-release-workspace/delivery/test/account_deletion_test.dart: La eliminación requiere confirmación, conserva sesión si falla y limpia datos después de aceptación
+00:09 +84: /private/tmp/dtodo-release-workspace/delivery/test/account_deletion_test.dart: La eliminación requiere confirmación, conserva sesión si falla y limpia datos después de aceptación
+00:10 +85: /private/tmp/dtodo-release-workspace/delivery/test/account_deletion_test.dart: La eliminación requiere confirmación, conserva sesión si falla y limpia datos después de aceptación
+00:10 +86: /private/tmp/dtodo-release-workspace/delivery/test/account_deletion_test.dart: La eliminación requiere confirmación, conserva sesión si falla y limpia datos después de aceptación
+00:10 +87: /private/tmp/dtodo-release-workspace/delivery/test/account_deletion_test.dart: La eliminación requiere confirmación, conserva sesión si falla y limpia datos después de aceptación
+00:10 +88: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:10 +89: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:10 +90: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:10 +91: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:10 +92: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:10 +93: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:10 +94: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:10 +95: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:10 +96: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 1024.0x1366.0 (variant: TargetPlatform.iOS)
+00:10 +97: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 1024.0x1366.0 (variant: TargetPlatform.iOS)
+00:11 +98: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 1024.0x1366.0 (variant: TargetPlatform.iOS)
+00:11 +99: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 1024.0x1366.0 (variant: TargetPlatform.iOS)
+00:11 +100: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 1024.0x1366.0 (variant: TargetPlatform.iOS)
+00:11 +101: /private/tmp/dtodo-release-workspace/delivery/test/flows_test.dart: Confirmar el código de recojo inicia la entrega sin un segundo paso
+00:11 +102: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:11 +103: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:12 +104: /private/tmp/dtodo-release-workspace/delivery/test/tablet_layout_test.dart: (tearDownAll)
+00:12 +104: All tests passed!

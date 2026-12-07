@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Delivery · rendimiento", "request": "launch", "type": "dart", "program": "lib/main.dart", "flutterMode": "profile", "preLaunchTask": "Configurar .env"},
+    {"name": "Delivery · desarrollo", "request": "launch", "type": "dart", "program": "lib/main.dart", "flutterMode": "debug", "preLaunchTask": "Configurar .env"}
+  ]
+}

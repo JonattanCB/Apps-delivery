@@ -1,0 +1,5 @@
+# Local generated distribution artifacts. Never commit upload credentials.
+dist/
+**/signing/
+**/android/key.properties
+**/.env

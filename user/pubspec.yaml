@@ -1,0 +1,60 @@
+name: user_app_flutter
+description: D’todo! Delivery Huancayo — aplicación de usuario en Flutter.
+publish_to: 'none'
+version: 1.0.5+9
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.6.0
+  shared_preferences: ^2.5.3
+  google_maps_flutter: ^2.19.0
+  geolocator: ^14.1.2
+  url_launcher: ^6.3.2
+  flutter_svg: ^2.2.0
+  image_picker: ^1.2.0
+  flutter_html: ^3.0.0
+  # flutter_html 3.0.0 uses the selector API retained in html 0.15.6.
+  html: 0.15.6
+  onesignal_flutter: 5.7.2
+  webview_flutter: ^4.14.1
+  web: ^1.1.1
+  permission_handler: 12.0.1
+  flutter_secure_storage: ^11.2.0
+  package_info_plus: ^10.2.2
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  google_maps_flutter_platform_interface: ^2.17.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/
+    - assets/brand/
+    - assets/icon/
+    - assets/icons/
+    - assets/legal/
+    - assets/payments/openpay-kit/
+  fonts:
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800

@@ -1,0 +1,12 @@
+user: configuración pendiente
+  - API_URL: configura el dominio HTTPS público de tu hosting
+  - SITE_URL: configura el dominio HTTPS público de tu hosting
+  - PRIVACY_CONTACT_EMAIL: indica el correo real de soporte/privacidad
+store: configuración pendiente
+  - API_URL: configura el dominio HTTPS público de tu hosting
+  - SITE_URL: configura el dominio HTTPS público de tu hosting
+  - PRIVACY_CONTACT_EMAIL: indica el correo real de soporte/privacidad
+delivery: configuración pendiente
+  - API_URL: configura el dominio HTTPS público de tu hosting
+  - SITE_URL: configura el dominio HTTPS público de tu hosting
+  - PRIVACY_CONTACT_EMAIL: indica el correo real de soporte/privacidad

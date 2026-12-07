@@ -1,0 +1,86 @@
+--- app/Http/Controllers/Api/DboyController.php
++++ app/Http/Controllers/Api/DboyController.php
+@@ -571,7 +571,8 @@
+ 
+ 	public function accept()
+ 	{
+-		$order = Order::find(request('order_id'));
++        return DB::transaction(function () {
++		$order = Order::lockForUpdate()->find(request('order_id'));
+ 		$dboyId = (int) request('dboy_id');
+ 		
+ 		if(!$order)
+@@ -579,22 +580,18 @@
+ 			return response()->json(['error' => true, 'message' => 'Pedido no encontrado'], 404);
+ 		}
+ 
+-		if((int) $order->dboy === $dboyId)
++		if((int) $order->dboy === $dboyId && (int) $order->status !== 1)
+ 		{
+-			return response()->json([
+-				'data' => $order->history(0),
+-				'order' => $order->dboyDetail($order->id, $dboyId, (int) request('lid', 0)),
+-				'summary' => $this->dashboardSummary($dboyId),
+-			]);
+-		}
+-
+-        if (!(new Order)->availableForDboyQuery($dboyId)->whereKey($order->id)->exists()) {
++			return $this->assignmentResponse($order, $dboyId);
++		}
++
++        if ((int) $order->dboy !== $dboyId && !(new Order)->availableForDboyQuery($dboyId)->whereKey($order->id)->exists()) {
+             return response()->json(['error' => true, 'message' => 'Este pedido no está disponible para tu cuenta.'], 403);
+         }
+ 
+-		if($order->dboy == 0 || $order->dboy === null)
++		if((int) $order->status === 1 && ($order->dboy == 0 || $order->dboy === null || (int) $order->dboy === $dboyId))
+ 		{
+-			$res = Delivery::find($dboyId);
++			$res = Delivery::lockForUpdate()->find($dboyId);
+ 			if (!$res) {
+ 				return response()->json(['error' => true, 'message' => 'Repartidor no encontrado'], 404);
+ 			}
+@@ -629,17 +626,35 @@
+ 				}
+ 			}
+ 
+-			$order->notify($res->id);
+-
+-			return response()->json([
+-				'data' => $order->history(0),
+-				'order' => $order->dboyDetail($order->id, $res->id, (int) request('lid', 0)),
+-				'summary' => $this->dashboardSummary($res->id),
+-			]);
++			DB::afterCommit(function () use ($order) {
++                $this->notifyAssignment($order);
++            });
++
++			return $this->assignmentResponse($order, $res->id);
+ 		}
+ 
+ 		return response()->json(['data' => 'error', 'message' => 'Este pedido ya fue tomado por otro repartidor']);
+-	}
++        });
++	}
++
++
++    protected function assignmentResponse(Order $order, $dboyId)
++    {
++        return response()->json([
++            'data' => $order->history(0),
++            'order' => $order->dboyDetail($order->id, $dboyId, (int) request('lid', 0)),
++            'summary' => $this->dashboardSummary($dboyId),
++        ]);
++    }
++
++    protected function notifyAssignment(Order $order)
++    {
++        try {
++            $order->notify($order->id);
++        } catch (\Throwable $error) {
++            \Log::warning('Delivery assignment notification failed', ['order_id' => $order->id]);
++        }
++    }
+ 
+ 	public function earn()
+ 	{

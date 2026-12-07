@@ -1,0 +1,29 @@
+--- app/Http/Controllers/Api/DboyController.php
++++ app/Http/Controllers/Api/DboyController.php
+@@ -600,6 +600,17 @@
+ 				return $this->riderCreditBlockedResponse($res);
+ 			}
+ 
++            // Recovering an existing pending assignment must keep the same
++            // cash-credit limit used for unassigned offers.
++            if ((int) $order->dboy === $dboyId && (int) $order->payment_method === 1) {
++                $delivery = (float) $order->costo_delivery !== 0.0 ? (float) $order->costo_delivery : (float) $order->d_charges;
++                $requiredCredit = (float) $order->subtotal_productos + round($delivery * 0.08, 2);
++                if ($requiredCredit > (float) $res->credito_buena_fe) {
++                    return $this->riderCreditBlockedResponse($res);
++                }
++            }
++            $previousOwner = (int) $order->dboy;
++
+ 			$res->lat = request('lat');
+ 			$res->lng = request('lng');
+ 			$res->save();
+@@ -618,7 +629,7 @@
+ 
+ 				$liquidationResult = $this->applyLiquidationDecision($order, $res, 'repartidor');
+ 				if (isset($liquidationResult['error'])) {
+-					$order->dboy = 0;
++					$order->dboy = $previousOwner;
+ 					$order->status = 1;
+ 					$order->save();
+ 

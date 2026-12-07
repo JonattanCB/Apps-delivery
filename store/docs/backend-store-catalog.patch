@@ -1,0 +1,105 @@
+--- a/app/Store.php
++++ b/app/Store.php
+@@ -922,7 +922,7 @@
+     }
+ }
+ 
+-    public function item($store_id = 0)
++    public function item($store_id = 0, $includeInactive = false)
+     {
+         $store_id  = $store_id > 0 ? $store_id : (int) request('store_id', 0);
+         $lid       = (int) request('lid', 0);
+@@ -963,8 +963,12 @@
+         }
+ 
+         //items data
+-        $items = Item::where(function ($query) {
+-            $query->where('status', 0);
++        // The authenticated store API can manage inactive products as well.
++        // Public catalog callers keep the default active-only filter.
++        $items = Item::where(function ($query) use ($includeInactive) {
++            if (!$includeInactive) {
++                $query->where('status', 0);
++            }
+         })->where('store_id', $store->id)->orderBy('sort_no', 'ASC')->get();
+ 
+         $count = [];
+--- a/app/Http/Controllers/Api/StoreController.php
++++ b/app/Http/Controllers/Api/StoreController.php
+@@ -475,7 +475,7 @@
+ 
+ 		$res = new Store;
+ 
+-		return response()->json(['data' => $res->item()]);
++		return response()->json(['data' => $res->item(0, true)]);
+ 	}
+ 
+ 	public function getProductAddons()
+--- /dev/null
++++ b/tests/Feature/StoreCatalogVisibilityTest.php
+@@ -0,0 +1,65 @@
++<?php
++
++namespace Tests\Feature;
++
++use App\Store;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Support\Facades\DB;
++use Illuminate\Support\Facades\Schema;
++use Tests\TestCase;
++
++/** Uses an isolated in-memory catalog; no real store or database is modified. */
++class StoreCatalogVisibilityTest extends TestCase
++{
++    protected function setUp(): void
++    {
++        parent::setUp();
++        config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:']);
++        DB::purge('sqlite');
++        Schema::create('store', function (Blueprint $t) {
++            $t->increments('id'); $t->string('name'); $t->string('open_time'); $t->string('close_time');
++        });
++        Schema::create('category', function (Blueprint $t) {
++            $t->increments('id'); $t->integer('store_id'); $t->string('name'); $t->integer('status')->default(0);
++            $t->integer('sort_no')->default(0); $t->text('s_data')->nullable();
++        });
++        Schema::create('item', function (Blueprint $t) {
++            $t->increments('id'); $t->integer('store_id'); $t->integer('category_id'); $t->string('name');
++            $t->string('description')->default(''); $t->integer('status'); $t->integer('sort_no')->default(0);
++            $t->string('unit1')->default('Unidad'); $t->decimal('small_price', 10, 2)->default(10);
++        });
++        DB::table('store')->insert(['id' => 7, 'name' => 'Tienda de prueba', 'open_time' => '09:00', 'close_time' => '18:00']);
++        DB::table('category')->insert(['id' => 1, 'store_id' => 7, 'name' => 'Menú', 's_data' => serialize([])]);
++        DB::table('item')->insert([
++            ['id' => 10, 'store_id' => 7, 'category_id' => 1, 'name' => 'Activo', 'status' => 0],
++            ['id' => 11, 'store_id' => 7, 'category_id' => 1, 'name' => 'Inactivo', 'status' => 1],
++            ['id' => 12, 'store_id' => 8, 'category_id' => 1, 'name' => 'Otra tienda', 'status' => 1],
++        ]);
++    }
++
++    public function test_public_catalog_hides_inactive_products_even_if_client_sets_for_store_flag(): void
++    {
++        request()->merge(['for_store' => true]);
++        $catalog = (new CatalogStoreProbe)->item(7);
++        $this->assertSame([10], array_column($catalog['item'], 'id'));
++    }
++
++    public function test_authenticated_store_mode_includes_its_inactive_products_without_other_stores(): void
++    {
++        $catalog = (new CatalogStoreProbe)->item(7, true);
++        $this->assertSame([10, 11], array_column($catalog['item'], 'id'));
++        $this->assertSame([0, 1], array_column($catalog['item'], 'status'));
++        $this->assertFalse($catalog['item'][1]['can_add']);
++    }
++}
++
++class CatalogStoreProbe extends Store
++{
++    public function getLang($id) { return ['name' => 'Tienda de prueba', 'address' => 'Dirección de prueba']; }
++    public function storeOpen($row) { return true; }
++    public function storeCate($id) { return []; }
++    public function getRating($id) { return []; }
++    public function getTodayOpen($row) { return ['open' => '09:00', 'close' => '18:00']; }
++    public function addon($id) { return []; }
++    public function hasStock($id) { return true; }
++}

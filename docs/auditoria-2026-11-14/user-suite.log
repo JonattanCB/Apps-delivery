@@ -1,0 +1,126 @@
+00:00 +0: loading /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/push_integration_test.dart
+00:00 +0: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/native_push_test.dart: native permission reply registers exact server tag even before observer cache updates
+00:00 +1: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/push_integration_test.dart: this app uses its own panel App ID, session identity and detaches on logout
+00:00 +2: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/push_integration_test.dart: logout while OS permission is pending never attaches the previous account
+00:11 +3: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/api_test.dart: Los endpoints conservan nombres, métodos y parámetros del servidor original
+00:11 +4: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/api_test.dart: Cambiar API_URL mueve todas las peticiones y los recursos al nuevo servidor
+00:11 +5: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/api_test.dart: El backend local conserva HTTP y el puerto en API e imágenes
+00:11 +6: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/api_test.dart: Los errores HTTP y respuestas inválidas no se tratan como éxito
+00:11 +7: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/api_test.dart: La foto de perfil conserva la carga multipart con id, user_id e image
+00:11 +8: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/catalog_title_test.dart: El título de categorías se conserva aunque el catálogo esté vacío
+00:12 +9: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/catalog_title_test.dart: Una categoría sin traducción nunca deja su título vacío
+00:14 +10: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/data_test.dart: Se consolidan extras repetidos y se calculan precios por unidad y cantidad
+00:14 +11: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/data_test.dart: El descuento no genera subtotales negativos y los importes inválidos valen cero
+00:14 +12: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/data_test.dart: .env admite comentarios, comillas y signos igual dentro de una URL
+00:14 +13: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/data_test.dart: Se conservan sesión, dispositivo, carrito y sincronización de tienda
+00:14 +14: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/data_test.dart: La cobertura usa distancia geográfica y el punto elegido
+00:14 +15: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/data_test.dart: El inicio descarta una ubicación antigua de México y conserva una de Perú
+00:14 +16: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:15 +17: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: (setUpAll)
+00:15 +17: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/keyboard_transition_test.dart: /signup mantiene foco y texto durante la apertura del teclado
+00:15 +18: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:16 +19: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:16 +20: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:16 +21: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:16 +22: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:16 +23: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:16 +24: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/alerts_test.dart: Los avisos y las confirmaciones del servidor se muestran en español
+00:16 +25: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/alerts_test.dart: Los avisos y las confirmaciones del servidor se muestran en español
+00:17 +26: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/alerts_test.dart: Los avisos y las confirmaciones del servidor se muestran en español
+00:17 +27: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/widget_test.dart: El acceso conserva las acciones de usuario y valida datos vacíos
+00:17 +28: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/widget_test.dart: El acceso conserva las acciones de usuario y valida datos vacíos
+00:17 +29: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_switch_test.dart: Cambiar desde tienda cerrada: Conservar carrito
+00:18 +30: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_switch_test.dart: Cambiar desde tienda cerrada: Conservar carrito
+00:18 +31: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/alerts_test.dart: El aviso de acceso oscurece las barras y las restaura al cerrar o entrar
+00:18 +32: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/alerts_test.dart: El aviso de acceso oscurece las barras y las restaura al cerrar o entrar
+00:18 +33: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/account_navigation_test.dart: Denegar permiso no abre la cámara ni sube una imagen
+00:18 +34: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/account_navigation_test.dart: Denegar permiso no abre la cámara ni sube una imagen
+00:18 +35: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/account_navigation_test.dart: Denegar permiso no abre la cámara ni sube una imagen
+00:18 +36: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/account_navigation_test.dart: Denegar permiso no abre la cámara ni sube una imagen
+00:18 +37: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/account_navigation_test.dart: Denegar permiso no abre la cámara ni sube una imagen
+00:18 +38: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 500.0x700.0 (variant: TargetPlatform.android)
+00:18 +39: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/tablet_layout_test.dart: tablet android 500.0x700.0 (variant: TargetPlatform.android)
+00:18 +40: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/account_navigation_test.dart: Perfil tiene espacio en 320 px y galería pide confirmación antes de abrir
+00:19 +41: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:19 +42: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:19 +43: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:19 +44: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:19 +45: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:19 +46: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:20 +47: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: ""
+00:20 +48: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:20 +49: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:20 +50: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:20 +51: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/signup_form_test.dart: Registro envía referencia opcional limpia: "  A1234  "
+00:20 +52: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /splash cabe en 320 px con barras del sistema
+00:20 +53: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /splash cabe en 320 px con barras del sistema
+00:20 +54: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /splash cabe en 320 px con barras del sistema
+00:20 +55: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /welcome cabe en 320 px con barras del sistema
+00:21 +56: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /login cabe en 320 px con barras del sistema
+00:21 +57: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /signup cabe en 320 px con barras del sistema
+00:21 +58: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /home cabe en 320 px con barras del sistema
+00:21 +59: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /item/8/0 cabe en 320 px con barras del sistema
+00:21 +60: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /splash cabe en 390 px con barras del sistema
+00:21 +61: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /welcome cabe en 390 px con barras del sistema
+00:21 +62: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /login cabe en 390 px con barras del sistema
+00:21 +63: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /signup cabe en 390 px con barras del sistema
+00:21 +64: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /home cabe en 390 px con barras del sistema
+00:21 +65: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /item/8/0 cabe en 390 px con barras del sistema
+00:21 +66: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /splash cabe en 430 px con barras del sistema
+00:21 +67: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /welcome cabe en 430 px con barras del sistema
+00:21 +68: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /login cabe en 430 px con barras del sistema
+00:21 +69: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /signup cabe en 430 px con barras del sistema
+00:21 +70: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /home cabe en 430 px con barras del sistema
+00:21 +71: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /item/8/0 cabe en 430 px con barras del sistema
+00:21 +72: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: La barra superior es verde y la navegación continúa hasta la barra blanca del sistema
+00:22 +73: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /welcome admite letra ampliada y teclado en un móvil pequeño
+00:22 +74: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /login admite letra ampliada y teclado en un móvil pequeño
+00:22 +75: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /signup admite letra ampliada y teclado en un móvil pequeño
+00:22 +76: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /home admite letra ampliada y teclado en un móvil pequeño
+00:22 +77: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: /item/8/0 admite letra ampliada y teclado en un móvil pequeño
+00:22 +78: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/responsive_test.dart: (tearDownAll)
+00:22 +78: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +79: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +80: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +81: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +82: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +83: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +84: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +85: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +86: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +87: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +88: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:22 +89: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/store_info_layout_test.dart: Información de tienda organizada en 320.0 px con texto ampliado
+00:23 +90: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/animation_test.dart: El inicio muestra D’todo fijo y continúa sin animación de pedido
+00:23 +91: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/animation_test.dart: El inicio muestra D’todo fijo y continúa sin animación de pedido
+00:23 +92: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/animation_test.dart: El inicio muestra D’todo fijo y continúa sin animación de pedido
+00:23 +93: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/location_test.dart: El primer arranque muestra anuncios y Perú sin pedir ubicación automáticamente
+00:23 +94: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/location_test.dart: El primer arranque muestra anuncios y Perú sin pedir ubicación automáticamente
+00:23 +95: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/location_test.dart: El primer arranque muestra anuncios y Perú sin pedir ubicación automáticamente
+00:23 +96: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/animation_test.dart: Respeta la preferencia del sistema de reducir animaciones
+00:23 +97: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /signup se renderiza a 390 × 844 sin errores de layout
+00:23 +98: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /signup se renderiza a 390 × 844 sin errores de layout
+00:24 +99: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /signup se renderiza a 390 × 844 sin errores de layout
+00:24 +100: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /signup se renderiza a 390 × 844 sin errores de layout
+00:24 +101: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /signup se renderiza a 390 × 844 sin errores de layout
+00:24 +102: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /forgot se renderiza a 390 × 844 sin errores de layout
+00:24 +103: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /home se renderiza a 390 × 844 sin errores de layout
+00:24 +104: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /promos se renderiza a 390 × 844 sin errores de layout
+00:24 +105: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /item/8/0 se renderiza a 390 × 844 sin errores de layout
+00:24 +106: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /cart se renderiza a 390 × 844 sin errores de layout
+00:24 +107: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /checkout se renderiza a 390 × 844 sin errores de layout
+00:24 +108: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /account se renderiza a 390 × 844 sin errores de layout
+00:24 +109: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /setting se renderiza a 390 × 844 sin errores de layout
+00:25 +110: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /my?type=history se renderiza a 390 × 844 sin errores de layout
+00:25 +111: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /done se renderiza a 390 × 844 sin errores de layout
+00:25 +112: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /faq se renderiza a 390 × 844 sin errores de layout
+00:25 +113: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /about se renderiza a 390 × 844 sin errores de layout
+00:25 +114: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /contact se renderiza a 390 × 844 sin errores de layout
+00:25 +115: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /detail/99 se renderiza a 390 × 844 sin errores de layout
+00:25 +116: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Pantalla /rate/21 se renderiza a 390 × 844 sin errores de layout
+00:25 +117: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Agregar un producto actualiza el carrito y conserva el control de cantidad
+00:25 +118: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Confirmar una variante agrega el producto al volver a la tienda
+00:25 +119: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Checkout de recogida envía los mismos campos y abre el pedido creado
+00:25 +120: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: Extras obligatorios y variantes bloquean o habilitan Agregar al carrito
+00:25 +121: /Volumes/Atlas/jalate correcion final/New apps flutter/user/test/flows_test.dart: (tearDownAll)
+00:25 +121: All tests passed!

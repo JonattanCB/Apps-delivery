@@ -1,0 +1,254 @@
+{
+  "user": {
+    "sha256": "85b9fdfb0ec75b13df2614c013307a455ffe78aa723ebf3d956ff38f48870fb2",
+    "libraries": [
+      {
+        "library": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libdartjni.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libdatastore_shared_counter.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libflutter.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libdartjni.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libdatastore_shared_counter.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libflutter.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      }
+    ]
+  },
+  "store": {
+    "sha256": "43c9b46e1c2a4407098b109603f4fffdec501ac62b09e7b723c6df8acf9a2e10",
+    "libraries": [
+      {
+        "library": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libdartjni.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libdatastore_shared_counter.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libflutter.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libdartjni.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libdatastore_shared_counter.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libflutter.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      }
+    ]
+  },
+  "delivery": {
+    "sha256": "14430d31114c23f4613408f89fe028b02b70932d3ddfbc571869b68dfdc35a03",
+    "libraries": [
+      {
+        "library": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libdartjni.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libdatastore_shared_counter.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/arm64-v8a/libflutter.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libdartjni.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libdatastore_shared_counter.so",
+        "load_alignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      },
+      {
+        "library": "lib/x86_64/libflutter.so",
+        "load_alignments": [
+          65536,
+          65536,
+          65536
+        ],
+        "elf_16kb": true,
+        "uncompressed": true,
+        "zip_16kb": true
+      }
+    ]
+  }
+}

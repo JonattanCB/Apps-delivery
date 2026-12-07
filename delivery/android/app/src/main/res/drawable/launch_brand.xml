@@ -1,0 +1,3 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:width="200dp" android:height="64dp" android:gravity="center" android:drawable="@drawable/launch_caption" />
+</layer-list>

@@ -1,0 +1,106 @@
+00:00 +0: loading /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart
+00:00 +0: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart: Respuesta perdida de recojo confirma el estado sin reenviar el código
+00:00 +1: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart: Respuesta perdida de recojo confirma el estado sin reenviar el código
+00:00 +2: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/push_integration_test.dart: logout while OS permission is pending never attaches the previous account
+00:00 +3: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart: Código rechazado conserva el estado y no se reenvía ni se oculta el error
+00:00 +4: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart: Entrega confirmada con respuesta perdida no vuelve a pedir código ni cobro
+00:00 +5: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart: Un error de servidor sin cambio confirmado no simula el recojo
+00:00 +6: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/otp_recovery_test.dart: Completar entrega solo con código OTP asume el total exacto a cobrar y limpia espacios
+00:01 +7: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/native_push_test.dart: native permission reply registers exact server tag even before observer cache updates
+00:01 +8: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:01 +9: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:01 +10: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:01 +11: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +12: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +13: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +14: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +15: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +16: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +17: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +18: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +19: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/keyboard_transition_test.dart: /login mantiene foco y texto durante la apertura del teclado
+00:02 +20: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:02 +21: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +22: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +23: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +24: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +25: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +26: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +27: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +28: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +29: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +30: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +31: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +32: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +33: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +34: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:03 +35: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/availability_and_bars_test.dart: Alertas y hojas oscurecen ambas barras hasta terminar de cerrar
+00:03 +36: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/in_app_navigation_test.dart: El panel se expande y se reduce conservando el mapa y la navegación interna
+00:03 +37: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/rider_regressions_test.dart: Cámara pide confirmación y cancelar o denegar no abre ni sube una imagen
+00:03 +38: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 768.0x1024.0 (variant: TargetPlatform.android)
+00:03 +39: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 768.0x1024.0 (variant: TargetPlatform.android)
+00:03 +40: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 768.0x1024.0 (variant: TargetPlatform.android)
+00:03 +41: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 768.0x1024.0 (variant: TargetPlatform.android)
+00:03 +42: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet android 768.0x1024.0 (variant: TargetPlatform.android)
+00:03 +43: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:03 +44: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:03 +45: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:03 +46: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:04 +47: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /login cabe en 320.0 px con texto ampliado
+00:04 +48: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:04 +49: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:04 +50: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:04 +51: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/photo_and_keyboard_test.dart: Monto abre teclado al primer toque y conserva foco y valor al aparecer el teclado
+00:05 +52: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:05 +53: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:05 +54: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:05 +55: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/global_modal_bars_test.dart: Las alertas globales y anidadas cubren las barras al cambiar de pantalla
+00:05 +56: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +57: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +58: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +59: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +60: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +61: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +62: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +63: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +64: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +65: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +66: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +67: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +68: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +69: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +70: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:05 +71: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Abre directamente y la cabecera controla disponibilidad en las cuatro secciones
+00:06 +72: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +73: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +74: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +75: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +76: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +77: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +78: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +79: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +80: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +81: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +82: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +83: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +84: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +85: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: El formulario inicia sesión y permite abrir historial y perfil
+00:06 +86: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +87: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +88: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +89: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +90: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:06 +91: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Confirmar el código de recojo inicia la entrega sin un segundo paso
+00:06 +92: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Confirmar el código de recojo inicia la entrega sin un segundo paso
+00:06 +93: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/flows_test.dart: Confirmar el código de recojo inicia la entrega sin un segundo paso
+00:06 +94: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:06 +95: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:07 +96: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:07 +97: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:07 +98: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:07 +99: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/tablet_layout_test.dart: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:07 +100: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /order-detail/21 cabe en horizontal 740.0x360.0 sin desbordamiento
+00:07 +101: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /earn cabe en horizontal 740.0x360.0 sin desbordamiento
+00:07 +102: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: /account cabe en horizontal 740.0x360.0 sin desbordamiento
+00:07 +103: /Volumes/Atlas/jalate correcion final/New apps flutter/delivery/test/widget_test.dart: (tearDownAll)
+00:07 +103: All tests passed!

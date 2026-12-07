@@ -1,0 +1,14 @@
+00:00 +0: loading /Volumes/Atlas/jalate correcion final/New apps flutter/store/test/tablet_layout_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: tablet android 600.0x960.0 (variant: TargetPlatform.android)
+00:01 +1: tablet android 768.0x1024.0 (variant: TargetPlatform.android)
+00:01 +2: tablet android 1024.0x1366.0 (variant: TargetPlatform.android)
+00:02 +3: tablet android 1366.0x1024.0 (variant: TargetPlatform.android)
+00:02 +4: tablet android 500.0x700.0 (variant: TargetPlatform.android)
+00:02 +5: tablet iOS 600.0x960.0 (variant: TargetPlatform.iOS)
+00:03 +6: tablet iOS 768.0x1024.0 (variant: TargetPlatform.iOS)
+00:03 +7: tablet iOS 1024.0x1366.0 (variant: TargetPlatform.iOS)
+00:03 +8: tablet iOS 1366.0x1024.0 (variant: TargetPlatform.iOS)
+00:03 +9: tablet iOS 500.0x700.0 (variant: TargetPlatform.iOS)
+00:04 +10: (tearDownAll)
+00:04 +10: All tests passed!

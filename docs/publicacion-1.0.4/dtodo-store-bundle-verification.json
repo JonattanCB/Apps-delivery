@@ -1,0 +1,40 @@
+{
+  "artifact": "app-release.aab",
+  "sha256": "b88f3b199ab0d42b2a043b286b6f6875d81408df6a5c63577f6122151024d1be",
+  "signature_verified": true,
+  "elf64_libraries": [
+    {
+      "library": "base/lib/arm64-v8a/libapp.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/arm64-v8a/libdartjni.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/arm64-v8a/libdatastore_shared_counter.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/arm64-v8a/libflutter.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/x86_64/libapp.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/x86_64/libdartjni.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/x86_64/libdatastore_shared_counter.so",
+      "elf_16kb": true
+    },
+    {
+      "library": "base/lib/x86_64/libflutter.so",
+      "elf_16kb": true
+    }
+  ],
+  "note": "La prueba de 16 KB en dispositivo y el resultado de Play Console se verifican por separado."
+}
