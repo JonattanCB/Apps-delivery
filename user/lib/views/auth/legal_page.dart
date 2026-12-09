@@ -79,7 +79,7 @@ class LegalDocument extends StatelessWidget {
               ),
               Heading(lines.first),
               const Text(
-                'D’todo! Delivery Huancayo',
+                'Altoke',
                 style: TextStyle(fontSize: 11, color: muted),
               ),
             ],

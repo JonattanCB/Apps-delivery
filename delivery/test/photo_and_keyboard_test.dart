@@ -124,7 +124,7 @@ void main() {
           tester.widget<ColoredBox>(find.byKey(Key(key))).color;
 
       // Status bar starts green
-      expect(bar('system-status-background'), const Color(0xFF006B2D));
+      expect(bar('system-status-background'), const Color(0xFF0D1112));
 
       final context = tester.element(find.byType(Scaffold).first);
       final restore = requestWhiteSystemBars(context);
@@ -138,7 +138,7 @@ void main() {
       await tester.pump();
 
       // Restored back
-      expect(bar('system-status-background'), const Color(0xFF006B2D));
+      expect(bar('system-status-background'), const Color(0xFF0D1112));
       await tester.pumpWidget(const SizedBox.shrink());
       app.dispose();
     },

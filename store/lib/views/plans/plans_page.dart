@@ -133,7 +133,7 @@ class PlansPage extends StatelessWidget {
               TextButton.icon(
                 onPressed: () => openLink(
                   context,
-                  app.config.site('STORE_PORTAL_PATH', 'store/login'),
+                  app.config.storePortalUrl,
                 ),
                 icon: const Icon(Icons.open_in_new),
                 label: const Text('Abrir portal de la tienda'),

@@ -60,6 +60,10 @@ class OpenpayController {
 <script>
 function send(data){PaymentBridge.postMessage(JSON.stringify(data));}
 try {
+  OpenPay.hostname = 'https://api.openpay.pe/v1/';
+  OpenPay.sandboxHostname = 'https://sandbox-api.openpay.pe/v1/';
+  OpenPay.deviceData._hostname = 'https://api.openpay.pe/';
+  OpenPay.deviceData._sandboxHostname = 'https://sandbox-api.openpay.pe/';
   OpenPay.setId($merchant); OpenPay.setApiKey($key); OpenPay.setSandboxMode(${truth(settings['openpay_sandbox'])});
   const device = OpenPay.deviceData.setup('payment-form','device-session');
   send({event:'ready',device:device});
@@ -73,6 +77,7 @@ window.tokenize = function(card) {
 </script></body></html>''',
       baseUrl: config.siteUrl,
     );
+    await _ready.future.timeout(const Duration(seconds: 20));
   }
 
   Widget get view => _controller == null

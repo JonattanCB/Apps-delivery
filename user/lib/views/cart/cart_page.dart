@@ -143,11 +143,21 @@ class _CartPageState extends State<CartPage> with PageActions {
                 padding: const EdgeInsets.all(20),
                 children: [
                   if (items.isEmpty)
-                    const EmptyState(
-                      'Tu carrito está vacío',
-                      description:
-                          'Encuentra tus favoritos y comienza tu pedido.',
-                      icon: Icons.shopping_cart_outlined,
+                    Section(
+                      child: Column(
+                        children: [
+                          Image.asset(
+                            'assets/brand/altoke-carrito.webp',
+                            height: 132,
+                            excludeFromSemantics: true,
+                          ),
+                          const Heading(
+                            'Tu carrito está vacío',
+                            subtitle:
+                                'Encuentra tus favoritos y comienza tu pedido.',
+                          ),
+                        ],
+                      ),
                     )
                   else ...[
                     if (cart?['open'] == false)
@@ -225,7 +235,7 @@ class _CartPageState extends State<CartPage> with PageActions {
                                       ),
                                       for (final addon in rows(item['addon']))
                                         Text(
-                                          '${addon['name']} ($currency${addon['price']})',
+                                          '${addon['name']} ×${number(addon['qty']).toInt()} · $currency${amount(addon['charged_price'] ?? addon['price'])}',
                                           style: const TextStyle(
                                             fontSize: 11,
                                             color: muted,
@@ -357,6 +367,11 @@ class _CartPageState extends State<CartPage> with PageActions {
                                   ? 'Tarifa de Servicio'
                                   : string(cart!['tax_name'], 'Impuestos'),
                               '$currency${amount(cart!['tax_value'])}',
+                            ),
+                          if (number(cart!['tax_value_2']) > 0)
+                            TotalRow(
+                              string(cart!['tax_name_2'], 'Impuesto adicional'),
+                              '$currency${amount(cart!['tax_value_2'])}',
                             ),
                           if (number(cart!['d_charges']) > 0)
                             TotalRow(

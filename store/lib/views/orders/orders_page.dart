@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/orders_controller.dart';
+import '../../models/store_order.dart';
 import '../widgets/ui.dart';
 import 'order_tile.dart';
 
@@ -12,6 +13,7 @@ class OrdersPage extends StatefulWidget {
 
 class _OrdersPageState extends State<OrdersPage> {
   int selected = 0;
+  int status = -1;
   String search = '';
   @override
   Widget build(BuildContext context) => Screen(
@@ -24,6 +26,7 @@ class _OrdersPageState extends State<OrdersPage> {
       builder: (context, c) {
         final source = [c.current, c.completed, c.cancelled][selected];
         final orders = source
+            .where((o) => selected != 0 || status == -1 || o.status == status)
             .where(
               (o) => '${o.id} ${o.customer} ${o.address}'
                   .toLowerCase()
@@ -55,14 +58,33 @@ class _OrdersPageState extends State<OrdersPage> {
                         label: Text(
                           ['Activos', 'Completados', 'Cancelados'][i],
                         ),
-                        labelStyle: TextStyle(
-                          color: selected == i ? Colors.white : dark,
-                        ),
                       ),
                     ),
                 ],
               ),
             ),
+            if (selected == 0) ...[
+              const SizedBox(height: 14),
+              DropdownButtonFormField<int>(
+                initialValue: status,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  labelText: 'Estado del pedido',
+                ),
+                items: [
+                  const DropdownMenuItem(
+                    value: -1,
+                    child: Text('Todos los estados'),
+                  ),
+                  for (final value in [0, 1, 3, 4, 6])
+                    DropdownMenuItem(
+                      value: value,
+                      child: Text(StoreOrder.statuses[value]!),
+                    ),
+                ],
+                onChanged: (value) => setState(() => status = value ?? -1),
+              ),
+            ],
             const SizedBox(height: 20),
             if (orders.isEmpty)
               Empty(

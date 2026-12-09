@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:altoke_design/altoke_design.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app_scope.dart';
@@ -11,114 +11,17 @@ import '../../config/system_ui.dart';
 import '../../models/alert_message.dart';
 import '../../models/json.dart';
 
-const primary = Color(0xFF006B2D);
-const dark = Color(0xFF03451F);
-const muted = Color(0xFF5D7062);
-const canvas = Color(0xFFFFFFFF);
-const lime = Color(0xFFB7D600);
-const soft = Color(0xFFEFF7D5);
-const border = Color(0xFFE3EBD9);
-const ink = Color(0xFF152B1C);
-ThemeData appTheme() => ThemeData(
-  useMaterial3: true,
-  fontFamily: 'Plus Jakarta Sans',
-  scaffoldBackgroundColor: canvas,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: primary,
-    primary: primary,
-    onPrimary: Colors.white,
-    secondary: lime,
-    onSecondary: dark,
-    surface: Colors.white,
-    onSurface: ink,
-    outline: border,
-  ),
-  textTheme: ThemeData.light().textTheme.apply(
-    fontFamily: 'Plus Jakarta Sans',
-    bodyColor: ink,
-    displayColor: ink,
-  ),
-  dividerColor: border,
-  navigationBarTheme: NavigationBarThemeData(
-    backgroundColor: Colors.white,
-    indicatorColor: soft,
-    iconTheme: WidgetStateProperty.resolveWith(
-      (states) => IconThemeData(
-        color: states.contains(WidgetState.selected) ? primary : muted,
-      ),
-    ),
-  ),
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Colors.white,
-    foregroundColor: ink,
-    elevation: 0,
-    scrolledUnderElevation: 0,
-    centerTitle: true,
-    systemOverlayStyle: appSystemOverlay,
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: const Color(0xFFF6F9F2),
-    contentPadding: const EdgeInsets.all(16),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      minimumSize: const Size.fromHeight(52),
-      backgroundColor: primary,
-      foregroundColor: Colors.white,
-      textStyle: const TextStyle(
-        fontFamily: 'Plus Jakarta Sans',
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(50),
-      backgroundColor: const Color(0xFFEAF3E8),
-      foregroundColor: dark,
-      side: const BorderSide(color: Color(0xFFCCDCC8)),
-      textStyle: const TextStyle(
-        fontFamily: 'Plus Jakarta Sans',
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-  ),
-  chipTheme: ChipThemeData(
-    backgroundColor: Colors.white,
-    selectedColor: primary,
-    showCheckmark: false,
-    side: const BorderSide(color: border),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    labelStyle: const TextStyle(
-      fontFamily: 'Plus Jakarta Sans',
-      fontSize: 12,
-      fontWeight: FontWeight.w700,
-      color: ink,
-    ),
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-  ),
-  cardTheme: CardThemeData(
-    color: Colors.white,
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(22),
-      side: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-  ),
-);
+const ink = AltokeColors.ink;
+const muted = AltokeColors.muted;
+const canvas = AltokeColors.canvas;
+const primary = AltokeColors.lime;
+const dark = AltokeColors.ink;
+const lime = AltokeColors.lime;
+const soft = AltokeColors.soft;
+const border = AltokeColors.border;
+const surface = AltokeColors.card;
+
+ThemeData appTheme() => altokeTheme(appSystemOverlay);
 
 void go(BuildContext context, String route, {bool root = false}) {
   if (root) {
@@ -200,11 +103,10 @@ class StoreBrand extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      SvgPicture.asset(
-        'assets/brand/wordmark.svg',
+      AltokeWordmark(
         width: compact ? 140 : 230,
         height: compact ? 44 : 80,
-        semanticsLabel: 'D’todo!',
+        semanticsLabel: 'Altoke',
       ),
       if (!compact)
         const Padding(
@@ -256,7 +158,7 @@ class Screen extends StatelessWidget {
               )
             : null,
         titleSpacing: tab == null ? null : 20,
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         foregroundColor: dark,
         shape: const Border(bottom: BorderSide(color: border)),
         title: tab == null
@@ -289,7 +191,7 @@ class Screen extends StatelessWidget {
       bottomNavigationBar: footer != null
           ? DecoratedBox(
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: surface,
                 border: Border(top: BorderSide(color: border)),
               ),
               child: SafeArea(
@@ -322,12 +224,11 @@ class StoreHeader extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SvgPicture.asset(
-                'assets/brand/wordmark.svg',
+              AltokeWordmark(
                 width: compact ? 90 : 112,
                 height: compact ? 26 : 36,
                 fit: BoxFit.contain,
-                semanticsLabel: 'D’todo!',
+                semanticsLabel: 'Altoke',
               ),
               if (!compact) ...[
                 const SizedBox(height: 3),
@@ -358,7 +259,7 @@ class StoreHeader extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: app.open ? soft : const Color(0xFFF0F3EE),
+                  color: app.open ? soft : surface,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -418,10 +319,10 @@ class StoreNavigation extends StatelessWidget {
           4,
         ),
         child: Material(
-          color: Colors.white,
+          color: surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32),
-            side: const BorderSide(color: Color(0xFFDCE5DA)),
+            side: const BorderSide(color: border),
           ),
           clipBehavior: Clip.antiAlias,
           child: Padding(
@@ -530,7 +431,7 @@ class Section extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 18),
     child: Material(
-      color: Colors.white,
+      color: surface,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
@@ -693,7 +594,7 @@ class StatusTag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(
-      color: active ? soft : const Color(0xFFF0F2F0),
+      color: active ? soft : surface,
       borderRadius: BorderRadius.circular(8),
     ),
     child: Text(

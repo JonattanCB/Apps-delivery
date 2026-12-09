@@ -78,7 +78,7 @@ class StoreCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 15,
-                        color: Color(0xFF006B2D),
+                        color: ink,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -130,7 +130,7 @@ class StoreCard extends StatelessWidget {
   Widget _pill(String label, {IconData? icon}) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: brandSurface,
       borderRadius: BorderRadius.circular(20),
     ),
     child: Row(

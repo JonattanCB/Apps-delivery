@@ -144,7 +144,23 @@ class _StorePageState extends State<StorePage> with PageActions {
   }
 
   Future<void> decrement(Json item) => perform(() async {
-    final response = await app.cart.updateCart(item['id'], 0);
+    final current = await app.cart.load();
+    final matching = rows(current['data'])
+        .where((row) => string(row['item_id']) == string(item['id']))
+        .toList();
+    if (matching.length > 1) {
+      if (mounted) go(context, '/cart');
+      return;
+    }
+    if (matching.isEmpty) {
+      if (mounted) setState(() => cart = rows(current['data']));
+      return;
+    }
+    final response = await app.cart.updateCart(
+      item['id'],
+      0,
+      cartId: matching.single['id'],
+    );
     cart = rows(response['data']);
     await app.syncCart(cart, fallbackStore: object(data?['store']));
     if (mounted) toast(context, 'Actualizado correctamente');
@@ -364,7 +380,7 @@ class _StorePageState extends State<StorePage> with PageActions {
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: category == string(c['id'])
-                                    ? Colors.white
+                                    ? const Color(0xFF0D1112)
                                     : ink,
                               ),
                               side: BorderSide(
@@ -429,7 +445,7 @@ class _StorePageState extends State<StorePage> with PageActions {
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: BoxDecoration(
-          color: active ? brandSoft : const Color(0xFFF6F9F2),
+          color: active ? brandSoft : brandSurface,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
@@ -455,14 +471,19 @@ class _StorePageState extends State<StorePage> with PageActions {
 
   Widget product(Json item) {
     final count = qty(item);
-    final options = number(item['count']) > 1 || rows(item['addon']).isNotEmpty;
-    final available = stockAvailable(item['stock']);
+    final options =
+        productVariants(item).length > 1 ||
+        number(item['count']) > 1 ||
+        rows(item['addon']).isNotEmpty;
+    final available = item['can_add'] == null
+        ? stockAvailable(item['stock'])
+        : truth(item['can_add']);
     return Container(
       key: ValueKey('store-product-${item['id']}'),
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: brandSurface,
         border: Border.all(color: brandBorder),
         borderRadius: BorderRadius.circular(20),
       ),
@@ -563,7 +584,7 @@ class _StorePageState extends State<StorePage> with PageActions {
                     else
                       DecoratedBox(
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF6F9F2),
+                          color: brandSurface,
                           border: Border.all(color: brandBorder),
                           borderRadius: BorderRadius.circular(12),
                         ),

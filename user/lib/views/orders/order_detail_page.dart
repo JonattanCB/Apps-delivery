@@ -520,6 +520,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
     Json detail,
     OrderTrackingPoints tp,
   ) {
+    final bank = string(o['payment']) == '2'
+        ? bankVerificationUri(meta['redirect_url'], o['payment_gateway_status'])
+        : null;
     final paynet = string(o['payment']) == '4';
     final instructions =
         o['payment_gateway'] == 'openpay' &&
@@ -581,7 +584,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                         vertical: 12,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: brandSurface,
                         borderRadius: BorderRadius.circular(18),
                         boxShadow: const [
                           BoxShadow(
@@ -622,7 +625,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                                       style: const TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF1B2A20),
+                                        color: ink,
                                       ),
                                     ),
                                     const SizedBox(height: 2),
@@ -676,7 +679,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                                     ),
                                     tooltip: 'Llamar al repartidor',
                                     style: IconButton.styleFrom(
-                                      backgroundColor: const Color(0xFFE8F5E9),
+                                      backgroundColor: brandSoft,
                                       foregroundColor: brandPrimary,
                                       minimumSize: const Size(34, 34),
                                       padding: EdgeInsets.zero,
@@ -721,7 +724,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                           color: Colors.white,
                         ),
                       ),
-                      backgroundColor: brandDark,
+                      backgroundColor: brandSoft,
                       elevation: 4,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
@@ -732,7 +735,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                     FloatingActionButton.small(
                       heroTag: 'recenter_route_user',
                       tooltip: 'Ver ruta completa',
-                      backgroundColor: Colors.white,
+                      backgroundColor: brandSurface,
                       foregroundColor: brandDark,
                       elevation: 4,
                       onPressed: () => fitMap(force: true),
@@ -743,7 +746,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                       FloatingActionButton.small(
                         heroTag: 'center_driver_user',
                         tooltip: 'Centrar repartidor',
-                        backgroundColor: Colors.white,
+                        backgroundColor: brandSurface,
                         foregroundColor: brandPrimary,
                         elevation: 4,
                         onPressed: () {
@@ -769,7 +772,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                 snap: true,
                 snapSizes: const [0.16, 0.32, 0.60, 0.92],
                 builder: (context, scrollController) => Material(
-                  color: Colors.white,
+                  color: brandSurface,
                   elevation: 12,
                   shadowColor: const Color(0x33000000),
                   borderRadius: const BorderRadius.vertical(
@@ -790,7 +793,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                               width: 44,
                               height: 5,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFCCD8CE),
+                                color: brandBorder,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                             ),
@@ -808,7 +811,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
-                                    color: Color(0xFF1B2A20),
+                                    color: ink,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -830,7 +833,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE8F5E9),
+                              color: brandSoft,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -881,7 +884,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                           child: Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFF9E6),
+                              color: const Color(0xFF302719),
                               border: Border.all(
                                 color: const Color(0xFFFFB300),
                                 width: 1.5,
@@ -896,7 +899,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                                     Icon(
                                       Icons.vpn_key_rounded,
                                       size: 18,
-                                      color: Color(0xFFD97706),
+                                      color: Color(0xFFFFC85F),
                                     ),
                                     SizedBox(width: 8),
                                     Text(
@@ -905,7 +908,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                         letterSpacing: 0.5,
-                                        color: Color(0xFF92400E),
+                                        color: Color(0xFFFFD77E),
                                       ),
                                     ),
                                   ],
@@ -944,6 +947,13 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                                     Uri(scheme: 'tel', path: driverPhone),
                                   ),
                           ),
+                        ),
+                      if (bank != null)
+                        InfoRow(
+                          'Completar verificación bancaria',
+                          'Continuar con el banco',
+                          icon: Icons.open_in_new,
+                          onTap: () => openLink(context, bank),
                         ),
                       if (instructions)
                         Section(
@@ -1066,6 +1076,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
     Json meta,
     Json detail,
   ) {
+    final bank = string(o['payment']) == '2'
+        ? bankVerificationUri(meta['redirect_url'], o['payment_gateway_status'])
+        : null;
     final paynet = string(o['payment']) == '4';
     final instructions =
         o['payment_gateway'] == 'openpay' &&
@@ -1083,7 +1096,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
               padding: const EdgeInsets.all(22),
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
-                color: brandDark,
+                color: brandSoft,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Column(
@@ -1145,6 +1158,13 @@ class _OrderDetailPageState extends State<OrderDetailPage> with PageActions {
                       icon: Icons.check_circle_outline,
                     ),
                   ),
+                  if (bank != null)
+                    InfoRow(
+                      'Completar verificación bancaria',
+                      'Continuar con el banco',
+                      icon: Icons.open_in_new,
+                      onTap: () => openLink(context, bank),
+                    ),
                   if (instructions)
                     Section(
                       child: Column(

@@ -90,7 +90,7 @@ class _LocationPageState extends State<LocationPage>
           awaitingSettings = false;
           toast(
             context,
-            'Abre los ajustes del dispositivo para activar la ubicación de D’todo!.',
+            'Abre los ajustes del dispositivo para activar la ubicación de Altoke.',
           );
         }
       } catch (_) {
@@ -290,19 +290,19 @@ class _LocationPageState extends State<LocationPage>
         final cities = [
           {
             'name': 'Huancayo',
-            'desc': 'Junín, Perú · Cobertura principal',
+            'desc': 'Junín, Perú',
             'lat': -12.06513,
             'lng': -75.20486,
           },
           {
             'name': 'Chimbote',
-            'desc': 'Áncash, Perú · Cobertura disponible',
+            'desc': 'Áncash, Perú',
             'lat': -9.0749326,
             'lng': -78.5942244,
           },
           {
             'name': 'Trujillo',
-            'desc': 'La Libertad, Perú · Cobertura disponible',
+            'desc': 'La Libertad, Perú',
             'lat': -8.1157846,
             'lng': -79.0257381,
           },
@@ -386,7 +386,7 @@ class _LocationPageState extends State<LocationPage>
               ),
               if (predictions.isNotEmpty)
                 Material(
-                  color: Colors.white,
+                  color: brandSurface,
                   elevation: 4,
                   borderRadius: BorderRadius.circular(14),
                   child: ConstrainedBox(
@@ -587,7 +587,7 @@ class _LocationPageState extends State<LocationPage>
           child: Material(
             elevation: 2,
             borderRadius: BorderRadius.circular(16),
-            color: Colors.white,
+            color: brandSurface,
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
               onTap: _showCityPicker,
@@ -618,7 +618,7 @@ class _LocationPageState extends State<LocationPage>
         bottom: 14,
         right: 14,
         child: Material(
-          color: Colors.white,
+          color: brandSurface,
           elevation: 3,
           borderRadius: BorderRadius.circular(28),
           child: TextButton.icon(

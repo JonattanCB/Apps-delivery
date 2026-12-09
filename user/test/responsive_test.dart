@@ -92,7 +92,7 @@ void main() {
       expect(appSystemOverlay.statusBarIconBrightness, Brightness.light);
       expect(
         appSystemOverlay.systemNavigationBarIconBrightness,
-        Brightness.dark,
+        Brightness.light,
       );
       expect(tester.getTopLeft(find.byType(Scaffold).first).dy, 24);
       expect(tester.getBottomLeft(find.byType(GlobalNav)).dy, 810);
@@ -103,9 +103,9 @@ void main() {
         final image = await boundary.toImage();
         final rgba = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
         final pixels = rgba!.buffer.asUint8List();
-        expect(pixels.sublist(0, 4), [0, 107, 45, 255]);
+        expect(pixels.sublist(0, 4), [13, 17, 18, 255]);
         final last = ((image.height - 1) * image.width + image.width ~/ 2) * 4;
-        expect(pixels.sublist(last, last + 4), [255, 255, 255, 255]);
+        expect(pixels.sublist(last, last + 4), [13, 17, 18, 255]);
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
         await File('build/previews/system_bars.png')
             .writeAsBytes(png!.buffer.asUint8List());

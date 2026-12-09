@@ -33,15 +33,15 @@ class HomePage extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF8E1),
+                  color: const Color(0xFF352819),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFFFE082)),
+                  border: Border.all(color: const Color(0xFF725534)),
                 ),
                 child: Row(
                   children: [
                     const Icon(
                       Icons.location_off_rounded,
-                      color: Color(0xFFF57F17),
+                      color: Color(0xFFFFBE68),
                       size: 22,
                     ),
                     const SizedBox(width: 10),
@@ -52,7 +52,7 @@ class HomePage extends StatelessWidget {
                           const Text(
                             'Ubicación no actualizada',
                             style: TextStyle(
-                              color: Color(0xFFE65100),
+                              color: Color(0xFFFFCA82),
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                             ),
@@ -95,7 +95,7 @@ class HomePage extends StatelessWidget {
                       child: Text(
                         'Pulsa Desconectado en la cabecera para conectarte y recibir pedidos en tu zona.',
                         style: TextStyle(
-                          color: dark,
+                          color: ink,
                           fontSize: 12,
                           height: 1.45,
                         ),
@@ -109,7 +109,7 @@ class HomePage extends StatelessWidget {
             _BalanceSummary(
               earnings: '${app.currency}${amount(app.summary['month_earn'])}',
               credit: '${app.currency}${amount(app.summary['current_credit'])}',
-              completed: '${app.summary['completed_orders'] ?? 0}',
+              completed: '${app.summary['month'] ?? 0}',
               usable: app.creditUsable,
             ),
             const SizedBox(height: 12),
@@ -160,9 +160,13 @@ class HomePage extends StatelessWidget {
             const Heading('Pedidos en tu zona'),
             if (c.orders?.isEmpty ?? true) CoverageMap(c.locations),
             if (c.orders?.isEmpty ?? true)
-              const Empty(
-                'Sin pedidos disponibles',
-                subtitle: 'Los nuevos pedidos aparecerán aquí. Puedes actualizar deslizando hacia abajo.',
+              Empty(
+                app.online && !app.creditUsable
+                    ? 'Crédito insuficiente para nuevos pedidos'
+                    : 'Sin pedidos disponibles',
+                subtitle: app.online && !app.creditUsable
+                    ? 'Revisa tu saldo y tus depósitos en la billetera.'
+                    : 'Los nuevos pedidos aparecerán aquí. Puedes actualizar deslizando hacia abajo.',
                 icon: Icons.delivery_dining_outlined,
               ),
             for (final order in c.orders ?? [])
@@ -173,7 +177,9 @@ class HomePage extends StatelessWidget {
                   if (!await confirm(
                     context,
                     'Aceptar pedido',
-                    '¿Confirmas que vas a recoger y entregar este pedido?',
+                    order.cashCredit > 0
+                        ? 'Al aceptar se descontarán ${app.currency}${amount(order.cashCredit)} de tu crédito. ¿Confirmas el recojo y la entrega?'
+                        : '¿Confirmas que vas a recoger y entregar este pedido?',
                   )) {
                     return;
                   }
@@ -227,18 +233,17 @@ class _HeroHeader extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 60,
+            height: 60,
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: soft,
-              shape: BoxShape.circle,
-              border: Border.all(color: border, width: 1.5),
+              borderRadius: BorderRadius.circular(16),
             ),
-            alignment: Alignment.center,
-            child: const Icon(
-              Icons.two_wheeler_rounded,
-              color: primary,
-              size: 22,
+            child: Image.asset(
+              'assets/brand/altoke-repartidor.png',
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
             ),
           ),
           const SizedBox(width: 12),
@@ -249,7 +254,7 @@ class _HeroHeader extends StatelessWidget {
                 Text(
                   '¡Hola, $name!',
                   style: const TextStyle(
-                    color: dark,
+                    color: ink,
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
@@ -286,8 +291,11 @@ class _BalanceSummary extends StatelessWidget {
   final bool usable;
   @override
   Widget build(BuildContext context) => Material(
-    color: primary,
-    borderRadius: BorderRadius.circular(22),
+    color: const Color(0xFF252C19),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(22),
+      side: const BorderSide(color: Color(0xFF45502D)),
+    ),
     clipBehavior: Clip.antiAlias,
     child: Padding(
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
@@ -298,7 +306,7 @@ class _BalanceSummary extends StatelessWidget {
             children: [
               const Expanded(
                 child: Text(
-                  'Ganancias acumuladas',
+                  'Ganancias de este mes',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -322,8 +330,8 @@ class _BalanceSummary extends StatelessWidget {
           Text(
             earnings,
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 28,
+              color: lime,
+              fontSize: 32,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -338,7 +346,7 @@ class _BalanceSummary extends StatelessWidget {
           ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Divider(height: 1, color: Color(0xFF66A77F)),
+            child: Divider(height: 1, color: Color(0xFF475031)),
           ),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
@@ -356,7 +364,7 @@ class _BalanceSummary extends StatelessWidget {
               ),
               TextButton(
                 style: TextButton.styleFrom(
-                  foregroundColor: Colors.white,
+                  foregroundColor: lime,
                   minimumSize: const Size(48, 48),
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
@@ -365,7 +373,7 @@ class _BalanceSummary extends StatelessWidget {
                   usable ? 'Activo' : 'Recargar',
                   style: const TextStyle(
                     decoration: TextDecoration.underline,
-                    decorationColor: Colors.white,
+                    decorationColor: lime,
                   ),
                 ),
               ),
@@ -395,7 +403,7 @@ class _OrderMetric extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
-                color: dark,
+                color: ink,
               ),
             ),
           ),

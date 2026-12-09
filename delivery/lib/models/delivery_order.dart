@@ -38,9 +38,23 @@ class DeliveryOrder {
         4: 'Paynet',
       }[number(json['pay'] ?? json['payment']).toInt()] ??
       'Pago';
+  double get cashCredit => cash ? number(customer['monto_comision_app']) : 0;
+  String get scheduledFor => [
+    customer['order_date'],
+    customer['order_time'],
+  ].where(present).join(' · ');
   double get payable => number(json['payable']);
   bool get needsPickupOtp =>
       status == 3 && cash && !truth(json['pickup_otp_verified']);
+  static String normalizeOtp(String value) =>
+      value.replaceAll(RegExp(r'\s+'), '');
+  static bool validOtp(String value) =>
+      RegExp(r'^\d{6}$').hasMatch(normalizeOtp(value));
+  int get failedOtpAttempts => number(
+    json[status == 3
+        ? 'pickup_otp_failed_attempts'
+        : 'delivery_otp_failed_attempts'],
+  ).toInt().clamp(0, 3);
   bool get needsCollection => status == 4 && cash && payable > 0;
   bool get needsDeliveryOtp =>
       needsCollection && !truth(json['delivery_otp_verified']);

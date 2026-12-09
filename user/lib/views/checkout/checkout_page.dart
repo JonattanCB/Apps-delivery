@@ -34,6 +34,9 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
     super.initState();
     cart = normalizeCart(app.storage.json('checkout_data'));
     payment = object(app.storage.json('checkout_payment_draft'));
+    if (!['1', '2'].contains(string(payment['payment']))) {
+      payment.remove('payment');
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => load());
   }
 
@@ -134,7 +137,8 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
     }
     updateEcash();
     loaded = true;
-    if (present(app.settings['openpay_merchant_id']) &&
+    if (truth(app.settings['openpay_enabled']) &&
+        present(app.settings['openpay_merchant_id']) &&
         present(app.settings['openpay_public_key']) &&
         openpay == null) {
       openpay = OpenpayController(app.config, app.settings);
@@ -238,7 +242,8 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
         );
       }
     }
-    if (string(payment['payment']) == '2') {
+    final payByCard = draft.payable > 0 && string(payment['payment']) == '2';
+    if (payByCard) {
       if (openpay == null) {
         throw const ApiException('Openpay no está disponible en este momento.');
       }
@@ -273,7 +278,7 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
       'ecash': ecash,
       'comment': app.storage.get('cooking_notes'),
       'tip': tip,
-      if (string(payment['payment']) == '2') ...{
+      if (payByCard) ...{
         'openpay_token_id': token,
         'openpay_device_session_id': device,
       },
@@ -295,8 +300,16 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
     await app.cacheOrders([
       {...order, 'store_id': order['store_id'] ?? storeId},
     ]);
+    final redirect = string(payment['payment']) == '2'
+        ? bankVerificationUri(
+            response['openpay_redirect_url'],
+            response['openpay_charge_status'],
+          )
+        : null;
     var share = false;
-    if (string(object(cart['store'])['whatsapp_new_order']) == '0' && mounted) {
+    if (redirect == null &&
+        string(object(cart['store'])['whatsapp_new_order']) == '0' &&
+        mounted) {
       share = await confirm(
         context,
         '¡Gracias! Tu pedido se registró correctamente.',
@@ -309,7 +322,8 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
     await app.clearCart();
     if (!mounted) return;
     go(context, '/detail/$id', root: true);
-    if (shareUri != null) await openLink(context, shareUri);
+    if (redirect != null) await openLink(context, redirect);
+    if (shareUri != null && mounted) await openLink(context, shareUri);
   });
   Uri whatsappMessage() {
     final store = object(cart['store']);
@@ -322,7 +336,7 @@ class _CheckoutPageState extends State<CheckoutPage> with PageActions {
       );
       for (final addon in rows(item['addon'])) {
         text.writeln(
-          '----${addon['name']} - ${app.currency}${addon['price']}\n',
+          '----${addon['name']} ×${number(addon['qty']).toInt()} - ${app.currency}${amount(addon['charged_price'] ?? addon['price'])}\n',
         );
       }
     }

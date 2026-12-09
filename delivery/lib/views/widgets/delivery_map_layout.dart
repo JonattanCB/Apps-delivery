@@ -122,7 +122,7 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
                               return const SizedBox.shrink();
                             }
                             return Material(
-                              color: Colors.white,
+                              color: surface,
                               borderRadius: BorderRadius.circular(16),
                               elevation: 2,
                               shadowColor: Colors.black12,
@@ -207,8 +207,8 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
                               color: dark,
                             ),
                           ),
-                          backgroundColor: Colors.white,
-                          side: const BorderSide(color: Color(0xFFDCE2DA)),
+                          backgroundColor: surface,
+                          side: const BorderSide(color: border),
                           onPressed: () => setState(
                             () => _landscapePanelOpen = !_landscapePanelOpen,
                           ),
@@ -220,9 +220,9 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
                           left: 14,
                           right: 14,
                           child: Material(
-                            color: Colors.white,
+                            color: surface,
                             elevation: 4,
-                            shadowColor: const Color(0x3303451F),
+                            shadowColor: Colors.black38,
                             borderRadius: BorderRadius.circular(18),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(18),
@@ -369,10 +369,8 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
                   Container(
                     width: panelWidth,
                     decoration: const BoxDecoration(
-                      color: Colors.white,
-                      border: Border(
-                        left: BorderSide(color: Color(0xFFE2EAD8), width: 1),
-                      ),
+                      color: surface,
+                      border: Border(left: BorderSide(color: border, width: 1)),
                     ),
                     child: ListView(
                       key: const Key('delivery-information-scroll'),
@@ -415,7 +413,7 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
                       return const SizedBox.shrink();
                     }
                     return Material(
-                      color: Colors.white,
+                      color: surface,
                       borderRadius: BorderRadius.circular(20),
                       elevation: 0,
                       child: Padding(
@@ -492,9 +490,9 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
                   snap: true,
                   snapSizes: const [.28, .55, .92],
                   builder: (context, scrollController) => Material(
-                    color: Colors.white,
+                    color: surface,
                     elevation: 8,
-                    shadowColor: const Color(0x3303451F),
+                    shadowColor: Colors.black38,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(28),
                     ),
@@ -541,7 +539,7 @@ class _DeliveryMapLayoutState extends State<DeliveryMapLayout>
               width: 40,
               height: 5,
               decoration: BoxDecoration(
-                color: const Color(0xFFCCD8CE),
+                color: muted,
                 borderRadius: BorderRadius.circular(8),
               ),
             ),

@@ -124,7 +124,7 @@ class RoutesService {
       'https://router.project-osrm.org/route/v1/$mode/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=polyline&steps=true',
     );
     final response = await client
-        .get(url, headers: {'User-Agent': 'DtodoDelivery/1.0 (dtodo.pe)'})
+        .get(url, headers: {'User-Agent': 'AltokeRepartidor/1.0'})
         .timeout(
           Duration(seconds: config.integer('ROUTES_TIMEOUT_SECONDS', 12)),
         );
@@ -139,10 +139,7 @@ class RoutesService {
         'https://router.project-osrm.org/route/v1/driving/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=polyline&steps=true',
       );
       final driveResp = await client
-          .get(
-            driveUrl,
-            headers: {'User-Agent': 'DtodoDelivery/1.0 (dtodo.pe)'},
-          )
+          .get(driveUrl, headers: {'User-Agent': 'AltokeRepartidor/1.0'})
           .timeout(
             Duration(seconds: config.integer('ROUTES_TIMEOUT_SECONDS', 12)),
           );

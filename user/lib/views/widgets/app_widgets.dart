@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:altoke_design/altoke_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -10,103 +11,24 @@ import '../../config/system_ui.dart';
 import '../../models/json.dart';
 import '../../models/alert_message.dart';
 
-const brandPrimary = Color(0xFF006B2D);
-const brandDark = Color(0xFF03451F);
-const brandLime = Color(0xFFB7D600);
-const brandSoft = Color(0xFFEFF7D5);
-const brandBorder = Color(0xFFE3EBD9);
-const ink = Color(0xFF152B1C);
-const muted = Color(0xFF5D7062);
-const canvas = Color(0xFFFFFFFF);
+const ink = AltokeColors.ink;
+const muted = AltokeColors.muted;
+const canvas = AltokeColors.canvas;
+const brandPrimary = AltokeColors.lime;
+const brandDark = AltokeColors.ink;
+const brandLime = AltokeColors.lime;
+const brandSoft = AltokeColors.soft;
+const brandBorder = AltokeColors.border;
+const brandSurface = AltokeColors.card;
 
-ThemeData appTheme() => ThemeData(
-  useMaterial3: true,
-  fontFamily: 'Plus Jakarta Sans',
-  scaffoldBackgroundColor: Colors.white,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: brandPrimary,
-    primary: brandPrimary,
-    onPrimary: Colors.white,
-    secondary: brandLime,
-    onSecondary: brandDark,
-    onSurface: ink,
-    outline: brandBorder,
-    surface: Colors.white,
-  ),
-  textTheme: ThemeData.light().textTheme.apply(
-    fontFamily: 'Plus Jakarta Sans',
-    bodyColor: ink,
-    displayColor: ink,
-  ),
-  dividerColor: brandBorder,
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Colors.white,
-    foregroundColor: ink,
-    elevation: 0,
-    centerTitle: true,
-    titleTextStyle: TextStyle(
-      fontFamily: 'Plus Jakarta Sans',
-      fontSize: 17,
-      fontWeight: FontWeight.w700,
-      color: ink,
-    ),
-    systemOverlayStyle: appSystemOverlay,
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: const Color(0xFFF6F9F2),
-    contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: brandPrimary),
-    ),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      backgroundColor: brandPrimary,
-      foregroundColor: Colors.white,
-      minimumSize: const Size(0, 48),
-      textStyle: const TextStyle(
-        fontFamily: 'Plus Jakarta Sans',
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-  ),
-  cardTheme: CardThemeData(
-    color: Colors.white,
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(22),
-      side: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-  ),
-);
+ThemeData appTheme() => altokeTheme(appSystemOverlay);
 
 class BrandWordmark extends StatelessWidget {
   const BrandWordmark({super.key, this.width = 180});
   final double width;
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'D’todo! Delivery Huancayo',
-    image: true,
-    child: AppImage(
-      'assets/brand/wordmark.svg',
-      width: width,
-      height: width / 3,
-      fit: BoxFit.contain,
-    ),
-  );
+  Widget build(BuildContext context) =>
+      AltokeWordmark(width: width, height: width / 3);
 }
 
 void go(
@@ -146,7 +68,7 @@ void toast(BuildContext context, dynamic message) {
             fontWeight: FontWeight.w600,
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: brandSurface,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -171,7 +93,7 @@ Future<bool> confirm(
       context: context,
       barrierColor: appModalScrim,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: brandSurface,
         surfaceTintColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
@@ -326,7 +248,7 @@ class AppPage extends StatelessWidget {
                   onPressed: () => back(context),
                 ),
                 actions: actions,
-                backgroundColor: brandHeader ? brandPrimary : null,
+                backgroundColor: brandHeader ? brandSoft : null,
                 foregroundColor: brandHeader ? Colors.white : null,
                 titleTextStyle: TextStyle(
                   fontFamily: 'Plus Jakarta Sans',
@@ -422,7 +344,7 @@ class GlobalNav extends StatelessWidget {
         margin: const EdgeInsets.fromLTRB(10, 7, 10, 0),
         padding: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: brandSurface,
           borderRadius: BorderRadius.circular(32),
           border: Border.all(color: const Color(0xFFDCE5DA)),
           boxShadow: const [
@@ -533,10 +455,7 @@ class ActionButton extends StatelessWidget {
           ? const SizedBox(
               width: 23,
               height: 23,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: Colors.white,
-              ),
+              child: CircularProgressIndicator(strokeWidth: 2, color: ink),
             )
           : Row(
               mainAxisSize: MainAxisSize.min,
@@ -632,7 +551,7 @@ class AppImage extends StatelessWidget {
     Widget placeholder() => Container(
       width: width,
       height: height,
-      color: const Color(0xFFEFF7D5),
+      color: brandSoft,
       child: const Icon(Icons.image_outlined, color: muted),
     );
     Widget imageFor(String value, bool retry) {

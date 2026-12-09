@@ -37,7 +37,7 @@ class AppConfig {
   final Map<String, String> values;
   String get(String key, [String fallback = '']) => values[key] ?? fallback;
   int integer(String key, int fallback) => int.tryParse(get(key)) ?? fallback;
-  String get name => get('APP_NAME', 'D’todo! Repartidor');
+  String get name => get('APP_NAME', 'Altoke Repartidor');
   String get siteUrl => _slash(get('SITE_URL'));
   String get apiUrl =>
       Uri.parse(_slash(get('API_URL')))

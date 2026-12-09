@@ -1,10 +1,12 @@
 name: delivery_flutter_new
-description: Aplicación de repartidores migrada de Ionic a Flutter con MVC.
+description: Altoke Repartidor para Android e iOS.
 publish_to: none
-version: 1.0.5+6
+version: 1.0.6+10
 environment:
   sdk: ^3.13.7
 dependencies:
+  altoke_design:
+    path: ../packages/altoke_design
   flutter:
     sdk: flutter
   flutter_localizations:

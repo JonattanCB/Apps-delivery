@@ -28,6 +28,7 @@ class _PaymentPageState extends State<PaymentPage> {
     payment = present(widget.initial['payment'])
         ? string(widget.initial['payment'])
         : null;
+    if (!['1', '2'].contains(payment)) payment = null;
     ecash = truth(widget.initial['hasEcash']);
     for (final key in [
       'card_holder',
@@ -51,14 +52,14 @@ class _PaymentPageState extends State<PaymentPage> {
   bool get valid =>
       (payment != null &&
           (payment != '2' || fields.values.every((c) => c.text.isNotEmpty))) ||
-      (payment == null && ecash && widget.wallet >= widget.total);
+      (ecash && widget.wallet >= widget.total);
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final openpay =
-        truth(app.settings['openpay_enabled']) ||
-        (present(app.settings['openpay_merchant_id']) &&
-            present(app.settings['openpay_public_key']));
+        truth(app.settings['openpay_enabled']) &&
+        present(app.settings['openpay_merchant_id']) &&
+        present(app.settings['openpay_public_key']);
     final years = values(app.storage.json('years'))
         .map((y) => string(y))
         .toList();
@@ -71,9 +72,10 @@ class _PaymentPageState extends State<PaymentPage> {
           'Continuar',
           onPressed: valid
               ? () {
-                  if (form.currentState!.validate()) {
+                  final walletOnly = ecash && widget.wallet >= widget.total;
+                  if (walletOnly || form.currentState!.validate()) {
                     Navigator.pop(context, {
-                      'payment': payment,
+                      'payment': walletOnly ? null : payment,
                       'hasEcash': ecash,
                       for (final entry in fields.entries)
                         entry.key: entry.value.text,
@@ -105,23 +107,12 @@ class _PaymentPageState extends State<PaymentPage> {
                   Icons.payments_outlined,
                   'Pagas al recibir o recoger. No requiere pasarela.',
                 ),
-                if (openpay) ...[
-                  (
-                    '3',
-                    Icons.account_balance_outlined,
-                    'Genera una referencia SPEI segura a través de Openpay y recibe una ficha PDF al terminar tu pedido.',
-                  ),
-                  (
-                    '4',
-                    Icons.receipt_long_outlined,
-                    'Recibe una referencia Openpay para pagar en un punto autorizado y descargar tu ficha PDF.',
-                  ),
+                if (openpay)
                   (
                     '2',
                     Icons.credit_card,
-                    'Tokenización segura con Openpay y validación bancaria.',
+                    'Paga con tarjeta a través de Openpay Perú.',
                   ),
-                ],
               ])
                 Section(
                   onTap: () => setState(() => payment = option.$1),

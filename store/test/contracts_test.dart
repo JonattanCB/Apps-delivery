@@ -189,6 +189,32 @@ void main() {
     c.dispose();
     f.app.dispose();
   });
+  test('confirmed customer pickup moves to completed through the store API', () async {
+    final order = {'id': 22, 'status': 1, 'otp': 2, 'pay': 1};
+    final f = await Fixture.create(handler: (request) async {
+      if (request.url.path.endsWith('orderProcess')) {
+        expect(request.url.queryParameters['id'], '22');
+        expect(request.url.queryParameters['status'], '5');
+        order['status'] = 5;
+        return http.Response(jsonEncode({'data': 5}), 200);
+      }
+      return http.Response(jsonEncode({
+        'data': [if (order['status'] == 1) order],
+        'complete': [if (order['status'] == 5) order],
+      }), 200);
+    });
+    final c = OrdersController(f.app);
+    await c.load();
+    final pickup = c.current.single;
+    expect(pickup.showPickupCode, false);
+    await expectLater(c.process(pickup, 3, courier: '20'), throwsA(isA<ApiException>()));
+    await c.process(pickup, 5);
+    expect(c.current, isEmpty);
+    expect(c.completed.single.id, '22');
+    await expectLater(c.process(c.completed.single, 5), throwsA(isA<ApiException>()));
+    c.dispose();
+    f.app.dispose();
+  });
   test('schedules preserve seven days and two shifts without unrelated profile fields', () async {
     expect(ScheduleDay.all.length, 7);
     final values = {

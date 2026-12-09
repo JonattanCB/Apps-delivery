@@ -48,6 +48,7 @@ class OrdersController extends BaseController {
     try {
       response = await app.api.accept(order.id);
     } on ApiException catch (error) {
+      if (error.data['summary'] is Map) await app.cache(error.data);
       // A timeout/5xx can happen after the assignment committed. Read ownership
       // before retrying; never send a second accept or invent an active status.
       if (error.status != null && error.status! < 500) rethrow;
@@ -153,6 +154,7 @@ class OrderController extends BaseController {
       }
       if (order != null) app.rememberOrder(order!.json);
     } on ApiException catch (e) {
+      if (e.data['summary'] is Map) await app.cache(e.data);
       if (e.data['order'] is Map) {
         order = DeliveryOrder(object(e.data['order']));
         app.rememberOrder(order!.json);
@@ -187,11 +189,13 @@ class OrderController extends BaseController {
         'Actualiza el pedido. El recojo ya no está pendiente.',
       );
     }
-    if (!RegExp(r'^\d{4,8}$').hasMatch(otp.trim())) {
-      throw const ApiException('Ingresa el código de recojo del restaurante.');
+    if (!DeliveryOrder.validOtp(otp)) {
+      throw const ApiException(
+        'Ingresa los seis dígitos del código de recojo.',
+      );
     }
     await _apply(
-      app.api.pickup(id, otp.trim()),
+      app.api.pickup(id, DeliveryOrder.normalizeOtp(otp)),
       confirmed: (value) =>
           value.status == 4 && truth(value.json['pickup_otp_verified']),
     );
@@ -232,9 +236,11 @@ class OrderController extends BaseController {
         'El monto recibido no puede ser menor al total a cobrar.',
       );
     }
-    final cleanOtp = otp.replaceAll(RegExp(r'\D+'), '');
-    if (current.needsDeliveryOtp && cleanOtp.length < 4) {
-      throw const ApiException('Ingresa el código de entrega del cliente.');
+    final cleanOtp = DeliveryOrder.normalizeOtp(otp);
+    if (current.needsDeliveryOtp && !DeliveryOrder.validOtp(cleanOtp)) {
+      throw const ApiException(
+        'Ingresa los seis dígitos del código de entrega.',
+      );
     }
     await _apply(
       app.api.complete({

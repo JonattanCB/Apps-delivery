@@ -33,7 +33,7 @@ class CheckoutDraft {
       type != null &&
       schedule != null &&
       (payable <= 0 || present(payment['payment'])) &&
-      (string(payment['payment']) != '2' || completeCard) &&
+      (payable <= 0 || string(payment['payment']) != '2' || completeCard) &&
       (type != '1' || present(addressId)) &&
       (schedule != '2' || (present(date) && present(time)));
 }

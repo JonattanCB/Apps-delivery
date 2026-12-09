@@ -121,18 +121,18 @@ void main() {
       await tester.pumpAndSettle();
       Color bar(String key) =>
           tester.widget<ColoredBox>(find.byKey(Key(key))).color;
-      expect(bar('system-navigation-background'), Colors.white);
+      expect(bar('system-navigation-background'), const Color(0xFF0D1112));
       await tester.ensureVisible(find.byIcon(Icons.add));
       await tester.tap(find.byIcon(Icons.add));
       await tester.pumpAndSettle();
       expect(find.text('Inicia sesión para continuar'), findsOneWidget);
       expect(
         bar('system-navigation-background'),
-        Color.alphaBlend(appModalScrim, Colors.white),
+        Color.alphaBlend(appModalScrim, const Color(0xFF0D1112)),
       );
       expect(
         bar('system-status-background'),
-        Color.alphaBlend(appModalScrim, brandPrimary),
+        Color.alphaBlend(appModalScrim, canvas),
       );
       expect(
         server.requests.where((r) => r.url.path == '/api/addToCart'),
@@ -151,15 +151,15 @@ void main() {
       });
       await tester.tap(find.text('Cancelar'));
       await tester.pumpAndSettle();
-      expect(bar('system-navigation-background'), Colors.white);
-      expect(bar('system-status-background'), brandPrimary);
+      expect(bar('system-navigation-background'), const Color(0xFF0D1112));
+      expect(bar('system-status-background'), canvas);
       await tester.tap(find.byIcon(Icons.add));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Iniciar sesión'));
       await tester.pumpAndSettle();
       expect(find.text('Inicia sesión'), findsOneWidget);
-      expect(bar('system-navigation-background'), Colors.white);
-      expect(bar('system-status-background'), brandPrimary);
+      expect(bar('system-navigation-background'), const Color(0xFF0D1112));
+      expect(bar('system-status-background'), canvas);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     },

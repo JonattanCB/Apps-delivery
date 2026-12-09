@@ -6,7 +6,7 @@ const appSystemOverlay = SystemUiOverlayStyle(
   statusBarIconBrightness: Brightness.light,
   statusBarBrightness: Brightness.dark,
   systemNavigationBarColor: Colors.transparent,
-  systemNavigationBarIconBrightness: Brightness.dark,
+  systemNavigationBarIconBrightness: Brightness.light,
   systemNavigationBarDividerColor: Colors.transparent,
   systemStatusBarContrastEnforced: false,
   systemNavigationBarContrastEnforced: false,
@@ -154,21 +154,26 @@ class _AppSystemFrameState extends State<AppSystemFrame> {
         ? widget.modals!.scrim
         : appModalScrim;
     final isWhite = whiteDepth > 0;
-    final modalSurface = Color.alphaBlend(scrim, Colors.white);
+    final modalSurface = Color.alphaBlend(
+      scrim,
+      isWhite ? Colors.white : contentBackground,
+    );
     final statusBarColor = blocked
         ? modalSurface
         : isWhite
         ? Colors.white
-        : const Color(0xFF006B2D);
+        : const Color(0xFF0D1112);
     final navBarColor = blocked
         ? modalSurface
         : isWhite
         ? Colors.white
         : contentBackground;
-    final statusBrightness = isWhite || blocked
+    final statusBrightness =
+        ThemeData.estimateBrightnessForColor(statusBarColor) == Brightness.light
         ? Brightness.dark
         : Brightness.light;
-    final statusBrightnessIos = isWhite || blocked
+    final statusBrightnessIos =
+        ThemeData.estimateBrightnessForColor(statusBarColor) == Brightness.light
         ? Brightness.light
         : Brightness.dark;
 
@@ -178,7 +183,11 @@ class _AppSystemFrameState extends State<AppSystemFrame> {
         statusBarIconBrightness: statusBrightness,
         statusBarBrightness: statusBrightnessIos,
         systemNavigationBarColor: navBarColor,
-        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarIconBrightness:
+            ThemeData.estimateBrightnessForColor(navBarColor) ==
+                Brightness.light
+            ? Brightness.dark
+            : Brightness.light,
       ),
       child: _SystemModalScope(
         begin: beginModal,

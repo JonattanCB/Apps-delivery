@@ -16,7 +16,7 @@ class MenuPage extends StatelessWidget {
         padding: const EdgeInsets.all(22),
         children: [
           Heading(
-            string(app.user['name'], 'D’todo!'),
+            string(app.user['name'], 'Altoke'),
             subtitle: string(app.user['phone']),
           ),
           if (!app.storage.authenticated) ...[
@@ -49,6 +49,24 @@ class MenuPage extends StatelessWidget {
                     : row.$3,
               ),
             ),
+          InfoRow(
+            'Servicios a domicilio',
+            'Ver categorías en la web de Altoke',
+            icon: Icons.home_repair_service_outlined,
+            onTap: () => openLink(
+              context,
+              Uri.parse(app.config.siteUrl).resolve('servicios'),
+            ),
+          ),
+          InfoRow(
+            'Sumar mi negocio',
+            '',
+            icon: Icons.storefront_outlined,
+            onTap: () => openLink(
+              context,
+              Uri.parse(app.config.siteUrl).resolve('partners/restaurants'),
+            ),
+          ),
           if (app.storage.authenticated)
             InfoRow(
               'Cerrar sesión',

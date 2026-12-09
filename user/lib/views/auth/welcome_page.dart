@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../controllers/content_controller.dart';
 import '../../models/json.dart';
 import '../widgets/app_widgets.dart';
 
@@ -12,16 +13,23 @@ class WelcomePage extends StatefulWidget {
 class _WelcomePageState extends State<WelcomePage> with PageActions {
   List<Json> slides = [
     {
-      'img': 'assets/brand/logo.png',
-      'title': 'Pide fácil, recibe rápido',
-      'text': 'Encuentra tus antojos favoritos cerca de ti y recíbelos en tu puerta.',
+      'img': 'assets/brand/altoke-logo.png',
+      'title': 'Pide con Altoke',
+      'text': 'Elige tu ubicación para descubrir las tiendas y restaurantes que atienden tu zona.',
+    },
+    {
+      'img': 'assets/brand/altoke-carrito.webp',
+      'title': 'Arma tu pedido',
+      'text': 'Elige la presentación y los complementos de tus productos antes de confirmar.',
     },
   ];
   int index = 0;
   @override
   void initState() {
     super.initState();
-    final cached = rows(app.storage.json('jalate_welcome_slides'));
+    final cached = ContentController.welcomeSlides(
+      app.storage.json('jalate_welcome_slides'),
+    );
     if (cached.isNotEmpty) slides = cached;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (app.storage.get('jalate_user_onboarding_done') == '1') {
@@ -32,7 +40,6 @@ class _WelcomePageState extends State<WelcomePage> with PageActions {
         final response = await app.content.welcome();
         final data = rows(response['data']);
         if (data.isNotEmpty) {
-          await app.storage.setJson('jalate_welcome_slides', data);
           if (mounted) setState(() => slides = data);
         }
       }, silent: true);
@@ -61,20 +68,12 @@ class _WelcomePageState extends State<WelcomePage> with PageActions {
                     height: MediaQuery.sizeOf(context).height * .30,
                     padding: const EdgeInsets.all(25),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF7D5),
+                      color: brandSoft,
                       borderRadius: BorderRadius.circular(40),
                     ),
                     child: AppImage(slides[i]['img'], fit: BoxFit.contain),
                   ),
                   const SizedBox(height: 30),
-                  Text(
-                    i == 0 ? '✨ Nueva Experiencia' : '⚡ D’todo! Delivery',
-                    style: const TextStyle(
-                      color: brandPrimary,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
-                    ),
-                  ),
                   Heading(
                     string(slides[i]['title']),
                     subtitle: string(slides[i]['text']),
@@ -93,7 +92,7 @@ class _WelcomePageState extends State<WelcomePage> with PageActions {
               height: 7,
               margin: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: i == index ? brandPrimary : Colors.black12,
+                color: i == index ? brandPrimary : brandBorder,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),

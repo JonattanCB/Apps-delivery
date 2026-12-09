@@ -25,7 +25,7 @@ class ContactPage extends StatelessWidget {
         ),
         Section(
           child: InfoRow(
-            'Soporte D’todo!',
+            'Soporte Altoke',
             'Consulta los canales de atención en nuestra web.',
             icon: Icons.support_agent,
             onTap: () => openLink(
@@ -38,7 +38,7 @@ class ContactPage extends StatelessWidget {
         const Section(
           child: InfoRow(
             'Estamos en',
-            'Huancayo, Perú',
+            'Chimbote, Perú',
             icon: Icons.location_on_outlined,
           ),
         ),

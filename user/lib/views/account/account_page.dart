@@ -179,7 +179,7 @@ class _AccountPageState extends State<AccountPage> with PageActions {
                               else
                                 CircleAvatar(
                                   radius: 39,
-                                  backgroundColor: const Color(0xFFEFF7D5),
+                                  backgroundColor: brandSoft,
                                   child: Text(
                                     name.isEmpty ? 'U' : name[0].toUpperCase(),
                                     style: const TextStyle(
@@ -196,7 +196,7 @@ class _AccountPageState extends State<AccountPage> with PageActions {
                                   backgroundColor: brandPrimary,
                                   child: Icon(
                                     Icons.camera_alt_outlined,
-                                    color: Colors.white,
+                                    color: Color(0xFF0D1112),
                                     size: 15,
                                   ),
                                 ),
@@ -358,8 +358,8 @@ class _AccountPageState extends State<AccountPage> with PageActions {
                     builder: (context, snapshot) => Center(
                       child: Text(
                         snapshot.hasData
-                            ? 'D’todo! v${snapshot.data!.version} (${snapshot.data!.buildNumber})'
-                            : 'D’todo! Delivery Huancayo',
+                            ? 'Altoke v${snapshot.data!.version} (${snapshot.data!.buildNumber})'
+                            : 'Altoke',
                         style: const TextStyle(fontSize: 11, color: muted),
                       ),
                     ),

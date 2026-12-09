@@ -108,6 +108,22 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                   const SizedBox(height: 10),
                   _OrderFact(Icons.payments_outlined, 'Pago', o.payment),
+                  if (o.gatewayStatus.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    _OrderFact(
+                      Icons.credit_card,
+                      'Estado del pago',
+                      o.gatewayStatus,
+                    ),
+                  ],
+                  if (present(o.data['payment_reference'])) ...[
+                    const SizedBox(height: 10),
+                    _OrderFact(
+                      Icons.receipt_outlined,
+                      'Referencia de pago',
+                      string(o.data['payment_reference']),
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   _OrderFact(
                     Icons.event_outlined,
@@ -165,7 +181,7 @@ class _DetailPageState extends State<DetailPage> {
                         children: [
                           _OrderAmount(
                             string(item['name'], string(item['item'])),
-                            '${o.currency}${amount(item['price'] ?? item['total'])}',
+                            '${o.currency}${amount(item['price'] == null ? item['total'] : number(item['price']) * number(item['qty'] ?? item['quantity'] ?? 1))}',
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -182,8 +198,8 @@ class _DetailPageState extends State<DetailPage> {
                             Padding(
                               padding: const EdgeInsets.only(top: 8),
                               child: _OrderAmount(
-                                string(extra['name'], string(extra['addon'])),
-                                '${o.currency}${amount(extra['charged_price'] ?? extra['price'])}',
+                                '+ ${string(extra['name'], string(extra['addon']))} × ${string(extra['qty'], '1')}',
+                                '${o.currency}${amount(number(extra['charged_price'] ?? extra['price']) * number(extra['qty'] ?? 1))}',
                                 secondary: true,
                               ),
                             ),
@@ -199,9 +215,16 @@ class _DetailPageState extends State<DetailPage> {
                     total: true,
                   ),
                   if (present(o.data['payable'])) ...[
+                    if (number(o.data['ecash']) > 0)
+                      _OrderAmount(
+                        'eCash aplicado',
+                        '${o.currency}${amount(o.data['ecash'])}',
+                      ),
                     const SizedBox(height: 10),
                     _OrderAmount(
-                      'Importe por cobrar',
+                      number(o.data['pay']) == 1 && !o.terminal
+                          ? 'Importe por cobrar'
+                          : 'Importe del pago',
                       '${o.currency}${amount(o.data['payable'])}',
                     ),
                   ],
@@ -280,6 +303,29 @@ class _DetailPageState extends State<DetailPage> {
                 icon: const Icon(Icons.delivery_dining),
                 label: const Text('Asignar repartidor'),
               ),
+            if (o.canCompletePickup)
+              FilledButton.icon(
+                onPressed: c.busy
+                    ? null
+                    : () async {
+                        if (await confirm(
+                              context,
+                              'Entregar en tienda',
+                              '¿El cliente ya recogió el pedido #${o.id}?',
+                              action: 'Confirmar entrega',
+                            ) &&
+                            context.mounted) {
+                          await act(
+                            context,
+                            c,
+                            () => c.process(o, 5),
+                            success: 'Pedido entregado en tienda.',
+                          );
+                        }
+                      },
+                icon: const Icon(Icons.shopping_bag_outlined),
+                label: const Text('Entregar en tienda'),
+              ),
             if (o.showPickupCode)
               Section(
                 child: Column(
@@ -309,6 +355,16 @@ class _DetailPageState extends State<DetailPage> {
                   style: TextStyle(color: primary, fontWeight: FontWeight.w600),
                 ),
               ),
+            OutlinedButton.icon(
+              onPressed: () => openLink(
+                context,
+                app.config
+                    .storePortalPage('orderView')
+                    .replace(queryParameters: {'id': o.id}),
+              ),
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: const Text('Ver comprobante en la web'),
+            ),
           ],
         );
       },

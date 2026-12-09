@@ -16,8 +16,8 @@ class CartController {
   Future<Json> getCart() => _api.getCart();
   Future<Json> cartCount(dynamic id) => _api.cartCount(id);
   Future<Json> addToCart(Json payload) => _api.addToCart(payload);
-  Future<Json> updateCart(dynamic id, dynamic type) =>
-      _api.updateCart(id, type);
+  Future<Json> updateCart(dynamic id, dynamic type, {dynamic cartId}) =>
+      _api.updateCart(id, type, cartId: cartId);
   Future<Json> getOffer() => _api.getOffer();
   Future<Json> applyCoupen(dynamic id) => _api.applyCoupen(id);
   Future<Json> removeOffer(dynamic id) => _api.removeOffer(id);
@@ -50,9 +50,16 @@ class CartController {
               .where((row) => string(row['item_id']) == string(item['item_id']))
               .length >
           1;
-      final count = delete || duplicates ? number(item['qty'] ?? 1).toInt() : 1;
+      if (duplicates &&
+          (!truth(current['supports_cart_line_updates']) ||
+              !present(item['id']))) {
+        throw const ApiException(
+          'No se puede quitar esta presentación por separado. Puedes vaciar el carrito para cambiarla.',
+        );
+      }
+      final count = delete ? number(item['qty'] ?? 1).toInt() : 1;
       for (var i = 0; i < count; i++) {
-        await updateCart(item['item_id'], 0);
+        await updateCart(item['item_id'], 0, cartId: item['id']);
       }
     }
     return load();
@@ -61,7 +68,7 @@ class CartController {
   Future<Json> clear(Json current) async {
     for (final item in rows(current['data'])) {
       for (var i = 0; i < number(item['qty'] ?? 1); i++) {
-        await updateCart(item['item_id'], 0);
+        await updateCart(item['item_id'], 0, cartId: item['id']);
       }
     }
     return load();

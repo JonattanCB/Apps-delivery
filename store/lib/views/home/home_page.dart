@@ -23,7 +23,18 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           physics: const AlwaysScrollableScrollPhysics(),
           children: [
-            Section(
+            Container(
+              margin: const EdgeInsets.only(bottom: 18),
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF003B21), Color(0xFF101A16)],
+                ),
+                border: Border.all(color: border),
+                borderRadius: BorderRadius.circular(24),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -35,9 +46,10 @@ class HomePage extends StatelessWidget {
                               ? 'Tu tienda está abierta'
                               : 'Tu tienda está cerrada',
                           style: const TextStyle(
-                            fontSize: 19,
+                            fontSize: 22,
+                            fontStyle: FontStyle.italic,
                             fontWeight: FontWeight.w800,
-                            color: dark,
+                            color: Colors.white,
                           ),
                         ),
                       ),
@@ -67,26 +79,30 @@ class HomePage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Text(
-                    app.open
-                        ? 'Revisa tus pedidos y mantén el catálogo al día.'
-                        : 'Puedes seguir gestionando el catálogo y los pedidos existentes.',
-                    style: const TextStyle(color: muted, height: 1.4),
-                  ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
-                        child: _Metric(
-                          'Pedidos totales',
-                          string(c.overview['total'], '0'),
+                        child: Wrap(
+                          spacing: 22,
+                          runSpacing: 12,
+                          children: [
+                            _Metric(
+                              'Pedidos totales',
+                              string(c.overview['total'], '0'),
+                            ),
+                            _Metric(
+                              'Completados',
+                              string(c.overview['complete'], '0'),
+                            ),
+                          ],
                         ),
                       ),
-                      Expanded(
-                        child: _Metric(
-                          'Completados',
-                          string(c.overview['complete'], '0'),
-                        ),
+                      Image.asset(
+                        'assets/brand/altoke-tienda.png',
+                        width: 76,
+                        height: 76,
+                        excludeFromSemantics: true,
                       ),
                     ],
                   ),
@@ -146,7 +162,7 @@ class _Metric extends StatelessWidget {
         style: const TextStyle(
           fontSize: 24,
           fontWeight: FontWeight.w800,
-          color: dark,
+          color: lime,
         ),
       ),
       Text(label, style: const TextStyle(fontSize: 12, color: muted)),
@@ -171,7 +187,7 @@ class _QuickActions extends StatelessWidget {
           ? 4
           : 2;
       return Material(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),

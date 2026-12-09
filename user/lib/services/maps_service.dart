@@ -93,7 +93,10 @@ class MapsService {
             },
           );
       final response = await api.client
-          .get(url, headers: {'User-Agent': 'DtodoApp/1.0 (dtodo.pe)'})
+          .get(
+            url,
+            headers: {'User-Agent': 'AltokeApp/1.0 (${config.siteUrl})'},
+          )
           .timeout(const Duration(seconds: 8));
       final list = rows(jsonDecode(utf8.decode(response.bodyBytes)));
       return list.map((item) {
@@ -128,7 +131,7 @@ class MapsService {
           },
         );
     final response = await api.client
-        .get(url, headers: {'User-Agent': 'DtodoApp/1.0 (dtodo.pe)'})
+        .get(url, headers: {'User-Agent': 'AltokeApp/1.0 (${config.siteUrl})'})
         .timeout(const Duration(seconds: 8));
     final data = object(jsonDecode(utf8.decode(response.bodyBytes)));
     final address = string(data['display_name']);
@@ -249,7 +252,10 @@ class MapsService {
         'https://router.project-osrm.org/route/v1/driving/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=polyline',
       );
       final response = await api.client
-          .get(url, headers: {'User-Agent': 'DtodoApp/1.0 (dtodo.pe)'})
+          .get(
+            url,
+            headers: {'User-Agent': 'AltokeApp/1.0 (${config.siteUrl})'},
+          )
           .timeout(const Duration(seconds: 10));
       if (response.statusCode == 200) {
         final data = object(jsonDecode(utf8.decode(response.bodyBytes)));
@@ -304,7 +310,7 @@ class LocationAccessException implements Exception {
   final LocationFailure reason;
   String get message => switch (reason) {
     LocationFailure.denied => 'No diste permiso para usar tu ubicación. Puedes volver a intentarlo o buscar tu dirección manualmente.',
-    LocationFailure.deniedForever => 'El permiso de ubicación está desactivado para D’todo!. Actívalo en Ajustes o busca tu dirección manualmente.',
+    LocationFailure.deniedForever => 'El permiso de ubicación está desactivado para Altoke. Actívalo en Ajustes o busca tu dirección manualmente.',
     LocationFailure.disabled => 'La ubicación del dispositivo está apagada. Actívala para centrar el mapa en tu posición actual.',
     LocationFailure.unavailable => 'No pudimos obtener tu ubicación actual. Intenta de nuevo o busca tu dirección manualmente.',
   };

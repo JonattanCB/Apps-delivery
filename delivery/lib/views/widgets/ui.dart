@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:altoke_design/altoke_design.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app_scope.dart';
@@ -10,116 +10,21 @@ import '../../controllers/base_controller.dart';
 import '../../config/system_ui.dart';
 import '../../models/alert_message.dart';
 
-const primary = Color(0xFF006B2D);
-const dark = Color(0xFF03451F);
-const muted = Color(0xFF5D7062);
-const canvas = Color(0xFFF3F7F2);
-const lime = Color(0xFFB7D600);
-const soft = Color(0xFFEFF7D5);
-const border = Color(0xFFE3EBD9);
-const ink = Color(0xFF152B1C);
-ThemeData appTheme() => ThemeData(
-  useMaterial3: true,
-  fontFamily: 'Plus Jakarta Sans',
-  scaffoldBackgroundColor: canvas,
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: primary,
-    primary: primary,
-    onPrimary: Colors.white,
-    secondary: lime,
-    onSecondary: dark,
-    surface: Colors.white,
-    onSurface: ink,
-    outline: border,
-  ),
-  textTheme: ThemeData.light().textTheme.apply(
-    fontFamily: 'Plus Jakarta Sans',
-    bodyColor: ink,
-    displayColor: ink,
-  ),
-  dividerColor: border,
-  navigationBarTheme: NavigationBarThemeData(
-    backgroundColor: Colors.white,
-    indicatorColor: soft,
-    iconTheme: WidgetStateProperty.resolveWith(
-      (states) => IconThemeData(
-        color: states.contains(WidgetState.selected) ? primary : muted,
-      ),
-    ),
-  ),
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Colors.white,
-    foregroundColor: ink,
-    elevation: 0,
-    scrolledUnderElevation: 0,
-    centerTitle: true,
-    systemOverlayStyle: appSystemOverlay,
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: const Color(0xFFF6F9F2),
-    contentPadding: const EdgeInsets.all(16),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      minimumSize: const Size.fromHeight(52),
-      backgroundColor: primary,
-      foregroundColor: Colors.white,
-      textStyle: const TextStyle(
-        fontFamily: 'Plus Jakarta Sans',
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size.fromHeight(50),
-      backgroundColor: const Color(0xFFEAF3E8),
-      foregroundColor: dark,
-      side: const BorderSide(color: Color(0xFFCCDCC8)),
-      textStyle: const TextStyle(
-        fontFamily: 'Plus Jakarta Sans',
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-  ),
-  chipTheme: ChipThemeData(
-    backgroundColor: Colors.white,
-    selectedColor: primary,
-    showCheckmark: false,
-    side: const BorderSide(color: border),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    labelStyle: const TextStyle(
-      fontFamily: 'Plus Jakarta Sans',
-      fontSize: 12,
-      fontWeight: FontWeight.w700,
-    ),
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-  ),
-  cardTheme: CardThemeData(
-    color: Colors.white,
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(22),
-      side: const BorderSide(color: Color(0xFFE3EBD9)),
-    ),
-  ),
-);
+const ink = AltokeColors.ink;
+const muted = AltokeColors.muted;
+const canvas = AltokeColors.canvas;
+const primary = AltokeColors.lime;
+const dark = AltokeColors.ink;
+const lime = AltokeColors.lime;
+const soft = AltokeColors.soft;
+const border = AltokeColors.border;
+const surface = AltokeColors.card;
+
+ThemeData appTheme() => altokeTheme(appSystemOverlay);
+
 TextStyle filterLabel(bool selected) => TextStyle(
   fontFamily: 'Plus Jakarta Sans',
-  color: selected ? Colors.white : dark,
+  color: selected ? lime : ink,
   fontSize: 12,
   fontWeight: FontWeight.w700,
 );
@@ -204,7 +109,7 @@ Future<T?> appBottomSheet<T>(
       from: context,
       to: Navigator.of(context).context,
     ),
-    backgroundColor: Colors.white,
+    backgroundColor: surface,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
@@ -267,10 +172,8 @@ class Screen extends StatelessWidget {
         titleSpacing: tab == null ? null : 16,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: Colors.white,
-        shape: const Border(
-          bottom: BorderSide(color: Color(0xFFE4EDE0), width: 1),
-        ),
+        backgroundColor: surface,
+        shape: const Border(bottom: BorderSide(color: border, width: 1)),
         title: tab != null
             ? const CourierHeader()
             : Text(
@@ -360,10 +263,9 @@ class _CourierHeaderState extends State<CourierHeader> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Semantics(
-                          label: 'Dtodo',
+                          label: 'Altoke',
                           image: true,
-                          child: SvgPicture.asset(
-                            'assets/brand/wordmark.svg',
+                          child: AltokeWordmark(
                             width: 90,
                             height: 26,
                             fit: BoxFit.contain,
@@ -396,10 +298,9 @@ class _CourierHeaderState extends State<CourierHeader> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Semantics(
-                          label: 'Dtodo',
+                          label: 'Altoke',
                           image: true,
-                          child: SvgPicture.asset(
-                            'assets/brand/wordmark.svg',
+                          child: AltokeWordmark(
                             width: 104,
                             height: 32,
                             fit: BoxFit.contain,
@@ -437,16 +338,9 @@ class _CourierHeaderState extends State<CourierHeader> {
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeInOut,
               decoration: BoxDecoration(
-                color: isOnline
-                    ? const Color(0xFFEAF5EC)
-                    : const Color(0xFFF5F7F5),
+                color: isOnline ? soft : surface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: isOnline
-                      ? const Color(0xFFB8DAC0)
-                      : const Color(0xFFDCE2DA),
-                  width: 1,
-                ),
+                border: Border.all(color: isOnline ? border : border, width: 1),
               ),
               child: Material(
                 color: Colors.transparent,
@@ -475,9 +369,7 @@ class _CourierHeaderState extends State<CourierHeader> {
                             width: 7,
                             height: 7,
                             decoration: BoxDecoration(
-                              color: isOnline
-                                  ? const Color(0xFF168039)
-                                  : const Color(0xFF8C9B90),
+                              color: isOnline ? lime : muted,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -489,9 +381,7 @@ class _CourierHeaderState extends State<CourierHeader> {
                               ? 'Conectado'
                               : 'Desconectado',
                           style: TextStyle(
-                            color: isOnline
-                                ? const Color(0xFF0F5B28)
-                                : const Color(0xFF4A5C50),
+                            color: isOnline ? ink : muted,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.1,
@@ -530,7 +420,7 @@ class MetricTile extends StatelessWidget {
     final tile = Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: border),
         boxShadow: [
@@ -634,9 +524,9 @@ class RiderNavigation extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: surface,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: const Color(0xFFDCE5DA)),
+        border: Border.all(color: border),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A03451F),
@@ -1329,22 +1219,21 @@ class RiderBrand extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: surface,
           borderRadius: BorderRadius.circular(24),
         ),
-        child: SvgPicture.asset(
-          'assets/brand/wordmark.svg',
+        child: AltokeWordmark(
           width: width,
           height: width / 3,
           fit: BoxFit.contain,
-          semanticsLabel: 'D’todo! Delivery Huancayo',
+          semanticsLabel: 'Altoke Repartidor',
         ),
       ),
       const SizedBox(height: 12),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
         decoration: BoxDecoration(
-          color: onDark ? lime : soft,
+          color: soft,
           borderRadius: BorderRadius.circular(30),
         ),
         child: const Row(

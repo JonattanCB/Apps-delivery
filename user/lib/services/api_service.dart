@@ -138,10 +138,13 @@ class Api {
       post('addToCart', payload, {'lang_id': read('lid')});
   Future<Json> cartCount(dynamic id) =>
       get('cartCount', {...language, 'cart_no': id});
-  Future<Json> updateCart(dynamic id, dynamic type) => get(
-    'updateCart/$id/$type',
-    {'cart_no': storage.cartNo, ...language, ...location},
-  );
+  Future<Json> updateCart(dynamic id, dynamic type, {dynamic cartId}) =>
+      get('updateCart/$id/$type', {
+        'cart_no': storage.cartNo,
+        if (cartId != null) 'cart_id': string(cartId),
+        ...language,
+        ...location,
+      });
   Future<Json> getCart() =>
       get('getCart/${storage.cartNo}', {...language, ...location});
   Future<Json> getOffer() => get('getOffer/${storage.cartNo}', language);

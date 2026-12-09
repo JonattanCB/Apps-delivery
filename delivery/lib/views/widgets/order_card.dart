@@ -38,6 +38,12 @@ class OrderCard extends StatelessWidget {
               style: const TextStyle(color: muted, fontSize: 12),
             ),
           ),
+        if (order.scheduledFor.isNotEmpty)
+          OrderAddress(
+            'Programado para',
+            order.scheduledFor,
+            icon: Icons.schedule_outlined,
+          ),
         const Divider(height: 20),
         OrderAddress(
           'Recojo',
@@ -51,8 +57,20 @@ class OrderCard extends StatelessWidget {
         ),
         OrderAmount(
           'Total del pedido',
-          '${order.json['currency']}${amount(order.json['total'])}',
+          '${string(order.json['currency'], 'S/ ')}${amount(order.json['total'])}',
         ),
+        if (order.status == 1) ...[
+          OrderAddress(
+            'Pago',
+            order.paymentLabel,
+            icon: Icons.payments_outlined,
+          ),
+          if (order.cashCredit > 0)
+            OrderAmount(
+              'Crédito que se descontará',
+              '${string(order.json['currency'], 'S/ ')}${amount(order.cashCredit)}',
+            ),
+        ],
         if (order.status == 1 && onAccept != null) ...[
           const SizedBox(height: 8),
           FilledButton(

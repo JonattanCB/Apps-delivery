@@ -41,14 +41,54 @@ class _LoginPageState extends State<LoginPage> {
           constraints: const BoxConstraints(maxWidth: 480),
           child: ListView(
             shrinkWrap: true,
-            padding: const EdgeInsets.all(28),
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
             children: [
-              const StoreBrand(),
-              const SizedBox(height: 32),
-              const Heading(
-                'Bienvenido a tu tienda',
-                subtitle: 'Gestiona tus pedidos, productos y horarios.',
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: primary),
+                  image: const DecorationImage(
+                    image: AssetImage('assets/brand/altoke-hero.jpg'),
+                    fit: BoxFit.cover,
+                    alignment: Alignment(.45, -.15),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Image.asset(
+                      'assets/brand/altoke-logo.png',
+                      width: 58,
+                      height: 58,
+                      semanticLabel: 'Altoke',
+                    ),
+                    const SizedBox(height: 30),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xED001A10),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Text(
+                        'Bienvenido a tu tienda',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontStyle: FontStyle.italic,
+                          fontSize: 24,
+                          height: 1.12,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(height: 24),
               Form(
                 key: form,
                 child: Column(

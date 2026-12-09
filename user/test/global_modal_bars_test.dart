@@ -20,7 +20,7 @@ void main() {
       await tester.pumpAndSettle();
       Color bar(String key) =>
           tester.widget<ColoredBox>(find.byKey(Key(key))).color;
-      final dimmed = Color.alphaBlend(appModalScrim, Colors.white);
+      final dimmed = Color.alphaBlend(appModalScrim, const Color(0xFF0D1112));
       final navigator = Navigator.of(
         tester.element(find.byType(Scaffold).first),
       );
@@ -43,7 +43,7 @@ void main() {
         expect(bar('system-navigation-background'), dimmed);
         expect(
           bar('system-status-background'),
-          Color.alphaBlend(appModalScrim, const Color(0xFF006B2D)),
+          Color.alphaBlend(appModalScrim, const Color(0xFF0D1112)),
         );
         final overlay = tester
             .widgetList<AnnotatedRegion<SystemUiOverlayStyle>>(
@@ -67,7 +67,7 @@ void main() {
         expect(bar('system-navigation-background'), dimmed);
         await tester.pumpAndSettle();
         await dialog;
-        expect(bar('system-navigation-background'), Colors.white);
+        expect(bar('system-navigation-background'), const Color(0xFF0D1112));
         navigator.pop();
         await tester.pumpAndSettle();
       }

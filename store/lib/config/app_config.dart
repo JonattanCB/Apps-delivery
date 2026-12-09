@@ -37,12 +37,14 @@ class AppConfig {
   final Map<String, String> values;
   String get(String key, [String fallback = '']) => values[key] ?? fallback;
   int integer(String key, int fallback) => int.tryParse(get(key)) ?? fallback;
-  String get name => get('APP_NAME', 'D’todo! Tienda');
+  String get name => get('APP_NAME', 'Altoke Tienda');
   String get siteUrl => _slash(get('SITE_URL'));
   Uri get registrationUrl =>
       site('STORE_REGISTER_PATH', 'partners/restaurants');
   Uri get businessRegistrationUrl =>
       site('BUSINESS_REGISTER_PATH', 'partners/business');
+  Uri get storePortalUrl => site('STORE_PORTAL_PATH', 'store_login/login');
+  Uri storePortalPage(String path) => storePortalUrl.resolve(path);
   String get apiUrl =>
       Uri.parse(_slash(get('API_URL')))
           .resolve(get('STORE_API_PATH', 'store/'))

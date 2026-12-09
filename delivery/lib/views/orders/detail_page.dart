@@ -23,6 +23,8 @@ class _DetailPageState extends State<DetailPage> {
       paid = TextEditingController(),
       note = TextEditingController();
   String method = 'cash', decision = 'repartidor';
+  String? collectionOrder;
+
   @override
   void dispose() {
     for (final c in [pickup, delivery, paid, note]) {
@@ -47,6 +49,10 @@ class _DetailPageState extends State<DetailPage> {
             return const ListViewEmpty('No se encontró el pedido.');
           }
           final u = o.customer, s = o.store;
+          if (o.needsCollection && collectionOrder != o.id) {
+            collectionOrder = o.id;
+            paid.text = amount(o.payable);
+          }
           return DeliveryMapLayout(
             order: o,
             autoNavigate: !widget.readOnly && o.active,
@@ -178,9 +184,12 @@ class _DetailPageState extends State<DetailPage> {
                           'Validar recojo',
                           subtitle: 'Solicita el código al restaurante al recibir el pedido. Al validarlo, se inicia la entrega.',
                         ),
+                        if (o.failedOtpAttempts > 0)
+                          _AttemptsLeft(o.failedOtpAttempts),
                         Entry(
                           pickup,
                           'Código de recojo',
+                          hint: 'Código de 6 dígitos',
                           type: TextInputType.number,
                         ),
                         FilledButton(
@@ -284,20 +293,13 @@ class _DetailPageState extends State<DetailPage> {
                                 setState(() => method = v ?? 'cash'),
                           ),
                           const SizedBox(height: 16),
-                          Builder(
-                            builder: (_) {
-                              if (paid.text.isEmpty && o.payable > 0) {
-                                paid.text = amount(o.payable);
-                              }
-                              return Entry(
-                                paid,
-                                'Monto recibido',
-                                type: const TextInputType.numberWithOptions(
-                                  decimal: true,
-                                ),
-                                hint: amount(o.payable),
-                              );
-                            },
+                          Entry(
+                            paid,
+                            'Monto recibido',
+                            type: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            hint: amount(o.payable),
                           ),
                           ValueListenableBuilder<TextEditingValue>(
                             valueListenable: paid,
@@ -311,6 +313,8 @@ class _DetailPageState extends State<DetailPage> {
                               );
                             },
                           ),
+                          if (o.needsDeliveryOtp && o.failedOtpAttempts > 0)
+                            _AttemptsLeft(o.failedOtpAttempts),
                           if (o.needsDeliveryOtp)
                             Entry(
                               delivery,
@@ -345,14 +349,22 @@ class _DetailPageState extends State<DetailPage> {
                           onPressed: c.busy
                               ? null
                               : () async {
-                                  if (o.needsDeliveryOtp &&
-                                      delivery.text
-                                              .replaceAll(RegExp(r'\D+'), '')
-                                              .length <
-                                          4) {
+                                  final paidValue = paid.text.trim().isEmpty
+                                      ? o.payable
+                                      : inputAmount(paid.text);
+                                  if (o.needsCollection &&
+                                      paidValue < o.payable) {
                                     notice(
                                       context,
-                                      'Ingresa el código de entrega del cliente.',
+                                      'El monto recibido debe cubrir el total a cobrar.',
+                                    );
+                                    return;
+                                  }
+                                  if (o.needsDeliveryOtp &&
+                                      !DeliveryOrder.validOtp(delivery.text)) {
+                                    notice(
+                                      context,
+                                      'Ingresa los seis dígitos del código de entrega.',
                                     );
                                     return;
                                   }
@@ -364,9 +376,6 @@ class _DetailPageState extends State<DetailPage> {
                                     return;
                                   }
                                   if (!context.mounted) return;
-                                  final paidValue = paid.text.trim().isEmpty
-                                      ? o.payable
-                                      : inputAmount(paid.text);
                                   if (await act(
                                         context,
                                         c,
@@ -389,12 +398,25 @@ class _DetailPageState extends State<DetailPage> {
                     ),
                   ),
               ],
-              if (present(o.json['otp_review_reason']))
+              if (o.status == 6)
                 Section(
-                  child: Info(
-                    'Pedido en revisión',
-                    string(o.json['otp_review_reason']),
-                    icon: Icons.info_outline,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Info(
+                        'Pedido en revisión',
+                        string(
+                          o.json['otp_review_reason'],
+                          'Solicita ayuda para continuar con este pedido.',
+                        ),
+                        icon: Icons.info_outline,
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => go(context, '/contact'),
+                        icon: const Icon(Icons.support_agent),
+                        label: const Text('Contactar a soporte'),
+                      ),
+                    ],
                   ),
                 ),
               if (truth(s['chat']) && present(s['whatsapp']))
@@ -415,6 +437,22 @@ class _DetailPageState extends State<DetailPage> {
       ),
     );
   }
+}
+
+class _AttemptsLeft extends StatelessWidget {
+  const _AttemptsLeft(this.used);
+  final int used;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Text(
+      used == 1
+          ? 'Quedan 2 intentos. Confirma el código antes de continuar.'
+          : 'Queda 1 intento antes de que el pedido pase a revisión.',
+      style: const TextStyle(color: Color(0xFFFFC478)),
+    ),
+  );
 }
 
 class ListViewEmpty extends StatelessWidget {

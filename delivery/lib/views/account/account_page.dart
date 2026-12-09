@@ -89,7 +89,7 @@ class AccountPage extends StatelessWidget {
                     Text(
                       c.photoError!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Color(0xFF9B3535)),
+                      style: const TextStyle(color: Color(0xFFFFA8A5)),
                     ),
                     TextButton.icon(
                       onPressed: c.busy
@@ -173,9 +173,9 @@ class AccountPage extends StatelessWidget {
             const SizedBox(height: 24),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF9B3535),
-                backgroundColor: const Color(0xFFFBEEEE),
-                side: const BorderSide(color: Color(0xFFEBD1D1)),
+                foregroundColor: const Color(0xFFFFA8A5),
+                backgroundColor: const Color(0xFF312124),
+                side: const BorderSide(color: Color(0xFF644047)),
               ),
               onPressed: c.busy
                   ? null

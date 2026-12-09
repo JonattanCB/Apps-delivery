@@ -191,6 +191,43 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     f.app.dispose();
   });
+  testWidgets('active order status filter stays scoped to active orders', (
+    tester,
+  ) async {
+    final f = await Fixture.create();
+    await tester.pumpWidget(
+      StoreApp(app: f.app, initialRoute: '/my', loadLocale: false),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Todos los estados'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('En revisión').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Pedido #101'), findsNothing);
+    expect(find.text('Sin pedidos en esta sección'), findsOneWidget);
+    await tester.tap(find.text('Completados'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pedido #90'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    f.app.dispose();
+  });
+  testWidgets('detail shows the extended price for a multi-unit order line', (
+    tester,
+  ) async {
+    final f = await Fixture.create();
+    await tester.pumpWidget(
+      StoreApp(app: f.app, initialRoute: '/detail/101', loadLocale: false),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('S/ 37.00'),
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Cantidad: 2 · Personal'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    f.app.dispose();
+  });
   testWidgets('store navigation switches sections without stacking tabs', (
     tester,
   ) async {

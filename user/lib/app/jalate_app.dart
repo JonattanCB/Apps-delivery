@@ -72,7 +72,7 @@ class _JalateAppState extends State<JalateApp> with WidgetsBindingObserver {
     state: state,
     child: MaterialApp(
       navigatorKey: navigator,
-      title: 'D’todo! Delivery Huancayo',
+      title: 'Altoke',
       debugShowCheckedModeBanner: false,
       theme: appTheme(),
       builder: (context, child) {

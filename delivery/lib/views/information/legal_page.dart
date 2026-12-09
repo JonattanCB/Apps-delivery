@@ -103,7 +103,7 @@ class LegalDocument extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
-                color: const Color(0xFFF6F9F2),
+                color: soft,
                 border: Border.all(color: border),
                 borderRadius: BorderRadius.circular(24),
               ),
@@ -142,7 +142,7 @@ class LegalDocument extends StatelessWidget {
                     child: Divider(height: 1),
                   ),
                   const Text(
-                    'D’todo! · Repartidores',
+                    'Altoke · Repartidores',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,

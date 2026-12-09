@@ -60,8 +60,14 @@ class AppConfig {
     return raw.endsWith('/') ? raw : '$raw/';
   }
 
-  String get siteUrl =>
-      apiUrl.replaceFirst(RegExp(r'/api/$', caseSensitive: false), '/');
+  String get siteUrl {
+    final configured = values['SITE_URL']?.trim();
+    if (configured != null && configured.isNotEmpty) {
+      return configured.endsWith('/') ? configured : '$configured/';
+    }
+    return apiUrl.replaceFirst(RegExp(r'/api/$', caseSensitive: false), '/');
+  }
+
   String get mapsKey => values['GOOGLE_MAPS_API_KEY'] ?? '';
   String get(String key) {
     final value = values[key];

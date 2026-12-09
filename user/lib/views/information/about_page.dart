@@ -23,7 +23,7 @@ class AboutPage extends StatelessWidget {
                 ),
               ),
               Heading(
-                'D’TODO! DELIVERY HUANCAYO',
+                'ALTOKE',
                 subtitle: 'Llevamos más que pedidos, entregamos promesas cumplidas en cada rincón de la ciudad.',
               ),
             ],
@@ -35,7 +35,7 @@ class AboutPage extends StatelessWidget {
             children: [
               Text('✨ NUESTRA ESENCIA', style: TextStyle(color: brandPrimary)),
               Heading(
-                'En D’todo!, no solo entregamos comida.',
+                'Conectamos a los comercios con sus vecinos.',
                 subtitle: 'Somos una empresa nacida con la convicción de transformar la manera en que las personas y los negocios se conectan.',
               ),
               Text(

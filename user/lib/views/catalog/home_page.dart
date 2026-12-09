@@ -23,7 +23,8 @@ class _HomePageState extends State<HomePage> with PageActions {
   }
 
   Json? data;
-  List<Json> stores = [];
+  final search = TextEditingController();
+  final preferences = <String>{};
   bool allCategories = false;
   String? selectedCategory;
   int filter = 0;
@@ -40,6 +41,7 @@ class _HomePageState extends State<HomePage> with PageActions {
 
   @override
   void dispose() {
+    search.dispose();
     scroll.dispose();
     bannerTimer?.cancel();
     banner.dispose();
@@ -60,13 +62,11 @@ class _HomePageState extends State<HomePage> with PageActions {
         );
         final response = await app.catalog.homepage(category);
         final result = object(response['data']);
-        final catalog = rows(result['store']);
         await app.storage.set('running_order_count', result['running'] ?? 0);
         if (app.storage.authenticated) unawaited(refreshRunningOrders());
         if (!mounted) return;
         setState(() {
           data = result;
-          stores = catalog;
           selectedCategory = null;
         });
         bannerTimer?.cancel();
@@ -100,21 +100,55 @@ class _HomePageState extends State<HomePage> with PageActions {
 
   List<Json> children(dynamic id) =>
       rows(object(data?['category_children'])[string(id)]);
-  void sort(int value) {
-    setState(() {
-      filter = filter == value ? 0 : value;
-      final key = {1: 'rating', 2: 'km', 3: 'id', 4: 'dtime'}[value]!;
-      double numeric(dynamic value) =>
-          double.tryParse(
-            RegExp(r'[\d.]+').firstMatch(string(value))?.group(0) ?? '',
-          ) ??
-          0;
-      stores.sort(
-        (a, b) => value == 1 || value == 3
-            ? numeric(b[key]).compareTo(numeric(a[key]))
-            : numeric(a[key]).compareTo(numeric(b[key])),
-      );
-    });
+  List<Json> get visibleStores {
+    String normalized(dynamic value) =>
+        string(value)
+            .toLowerCase()
+            .replaceAll('á', 'a')
+            .replaceAll('é', 'e')
+            .replaceAll('í', 'i')
+            .replaceAll('ó', 'o')
+            .replaceAll('ú', 'u')
+            .replaceAll('ü', 'u');
+    final term = normalized(search.text.trim());
+    final digits = RegExp(r'\d+(?:[.,]\d+)?');
+    double? metric(dynamic value) => double.tryParse(
+      (digits.firstMatch(string(value))?.group(0) ?? '').replaceAll(',', '.'),
+    );
+    final result = rows(data?['store']).where((store) {
+      if (!normalized("${store['name']} ${store['cates'] ?? ''}")
+          .contains(term)) {
+        return false;
+      }
+      if (preferences.contains('open') && !truth(store['open'])) return false;
+      if (preferences.contains('rating') &&
+          (metric(store['rating']) ?? 0) < 4.5) {
+        return false;
+      }
+      if (preferences.contains('veg') && string(store['veg_nonveg']) != '0') {
+        return false;
+      }
+      if (preferences.contains('time')) {
+        final times = digits
+            .allMatches(string(store['dtime']))
+            .map((m) => metric(m.group(0))!);
+        if (times.isEmpty || times.any((time) => time <= 0 || time > 30)) {
+          return false;
+        }
+      }
+      return true;
+    }).toList();
+    final key = {1: 'rating', 2: 'km', 3: 'id', 4: 'dtime', 5: 'price'}[filter];
+    if (key != null) {
+      final descending = filter == 1 || filter == 3;
+      result.sort((a, b) {
+        final x = metric(a[key]), y = metric(b[key]);
+        if (x == null) return y == null ? 0 : 1;
+        if (y == null) return -1;
+        return descending ? y.compareTo(x) : x.compareTo(y);
+      });
+    }
+    return result;
   }
 
   Future<void> clickBanner(Json item) async {
@@ -163,7 +197,7 @@ class _HomePageState extends State<HomePage> with PageActions {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
           child: Material(
-            color: const Color(0xFFF6F9F2),
+            color: brandSurface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
               side: const BorderSide(color: brandBorder),
@@ -234,6 +268,7 @@ class _HomePageState extends State<HomePage> with PageActions {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    final stores = visibleStores;
     final categories = rows(data?['category']);
     return AppPage(
       appBar: homeAppBar(context, app),
@@ -250,72 +285,105 @@ class _HomePageState extends State<HomePage> with PageActions {
                       controller: scroll,
                       padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
                       children: [
-                        Section(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'DELIVERY HUANCAYO',
-                                style: TextStyle(
-                                  color: brandPrimary,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.6,
-                                ),
+                        Container(
+                          constraints: const BoxConstraints(minHeight: 235),
+                          padding: const EdgeInsets.all(22),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF063C22),
+                            borderRadius: BorderRadius.circular(24),
+                            image: const DecorationImage(
+                              image: AssetImage('assets/brand/altoke-hero.jpg'),
+                              fit: BoxFit.cover,
+                              alignment: Alignment.center,
+                              colorFilter: ColorFilter.mode(
+                                Color(0x66060F0A),
+                                BlendMode.srcATop,
                               ),
-                              const SizedBox(height: 12),
-                              LayoutBuilder(
-                                builder: (context, constraints) => Row(
-                                  children: [
-                                    const Expanded(
-                                      child: Text(
-                                        'De todo, directo\na tu puerta.',
-                                        style: TextStyle(
-                                          color: brandDark,
-                                          fontSize: 27,
-                                          height: 1.1,
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: -.8,
-                                        ),
+                            ),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(text: 'Lo quieres,\n'),
+                                      TextSpan(
+                                        text: 'lo tienes.',
+                                        style: TextStyle(color: brandLime),
                                       ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    BrandWordmark(
-                                      width: constraints.maxWidth < 280
-                                          ? 88
-                                          : 110,
-                                    ),
-                                  ],
+                                    ],
+                                  ),
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 36,
+                                    height: 1.04,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: -1,
+                                    shadows: [
+                                      Shadow(
+                                        color: Colors.black87,
+                                        blurRadius: 8,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 12),
-                              const Text(
-                                'Tus restaurantes y comercios favoritos de Huancayo, a un clic con D’todo!',
-                                style: TextStyle(color: muted, height: 1.6),
-                              ),
-                              const SizedBox(height: 18),
-                              FilledButton.icon(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: brandLime,
-                                  foregroundColor: brandDark,
+                                const SizedBox(height: 12),
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 225,
+                                  ),
+                                  child: const Text(
+                                    'Comida, productos y mucho más, directo a tu puerta con Altoke.',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      height: 1.45,
+                                      fontWeight: FontWeight.w600,
+                                      shadows: [
+                                        Shadow(
+                                          color: Colors.black87,
+                                          blurRadius: 8,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                                onPressed: () {
-                                  final target = catalogStart.currentContext;
-                                  if (target == null) return;
-                                  Scrollable.ensureVisible(
-                                    target,
-                                    duration:
-                                        MediaQuery.disableAnimationsOf(context)
-                                        ? Duration.zero
-                                        : const Duration(milliseconds: 350),
-                                  );
-                                },
-                                label: const Text('Explorar comercios'),
-                                icon: const Icon(Icons.north_east, size: 18),
-                              ),
-                            ],
+                                const SizedBox(height: 14),
+                                FilledButton.icon(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: brandLime,
+                                    foregroundColor: const Color(0xFF0D1112),
+                                  ),
+                                  onPressed: () {
+                                    final target = catalogStart.currentContext;
+                                    if (target != null) {
+                                      Scrollable.ensureVisible(
+                                        target,
+                                        duration:
+                                            MediaQuery.disableAnimationsOf(
+                                              context,
+                                            )
+                                            ? Duration.zero
+                                            : const Duration(milliseconds: 350),
+                                      );
+                                    }
+                                  },
+                                  icon: const Icon(
+                                    Icons.storefront_outlined,
+                                    size: 18,
+                                  ),
+                                  label: const Text('Explorar comercios'),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
+                        const SizedBox(height: 16),
+
                         SizedBox(key: catalogStart),
                         if (rows(data!['slider']).isNotEmpty)
                           SizedBox(
@@ -369,7 +437,7 @@ class _HomePageState extends State<HomePage> with PageActions {
                                           height: 68,
                                           width: 68,
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFEFF7D5),
+                                            color: brandSoft,
                                             borderRadius: BorderRadius.circular(
                                               22,
                                             ),
@@ -451,6 +519,42 @@ class _HomePageState extends State<HomePage> with PageActions {
                           '${stores.length} Tiendas disponibles',
                           size: 19,
                         ),
+                        TextField(
+                          controller: search,
+                          onChanged: (_) => setState(() {}),
+                          decoration: const InputDecoration(
+                            prefixIcon: Icon(Icons.search),
+                            hintText: 'Buscar tienda o categoría',
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              for (final entry in const [
+                                ('open', 'Abiertos'),
+                                ('rating', '4.5 estrellas o más'),
+                                ('time', 'Hasta 30 min'),
+                                ('veg', 'Vegetariano'),
+                              ])
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: FilterChip(
+                                    selected: preferences.contains(entry.$1),
+                                    label: Text(entry.$2),
+                                    onSelected: (active) => setState(() {
+                                      if (active) {
+                                        preferences.add(entry.$1);
+                                      } else {
+                                        preferences.remove(entry.$1);
+                                      }
+                                    }),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Row(
@@ -460,6 +564,7 @@ class _HomePageState extends State<HomePage> with PageActions {
                                 (2, 'Más cercano', Icons.location_on),
                                 (3, 'Novedades', Icons.auto_awesome),
                                 (4, 'Más rápido', Icons.rocket_launch),
+                                (5, 'Menor precio', Icons.payments_outlined),
                               ])
                                 Padding(
                                   padding: const EdgeInsets.only(right: 8),
@@ -470,12 +575,43 @@ class _HomePageState extends State<HomePage> with PageActions {
                                       style: const TextStyle(fontSize: 11),
                                     ),
                                     avatar: Icon(entry.$3, size: 15),
-                                    onSelected: (_) => sort(entry.$1),
+                                    onSelected: (active) => setState(
+                                      () => filter = active ? entry.$1 : 0,
+                                    ),
                                   ),
                                 ),
                             ],
                           ),
                         ),
+                        if (stores.isEmpty)
+                          Section(
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/brand/altoke-buscar.webp',
+                                  height: 90,
+                                  excludeFromSemantics: true,
+                                ),
+                                const Heading(
+                                  'Sin comercios disponibles',
+                                  subtitle: 'Prueba otra búsqueda, ubicación o categoría.',
+                                ),
+                                if (search.text.isNotEmpty ||
+                                    preferences.isNotEmpty ||
+                                    filter != 0)
+                                  TextButton(
+                                    onPressed: () => setState(() {
+                                      search.clear();
+                                      preferences.clear();
+                                      filter = 0;
+                                    }),
+                                    child: const Text(
+                                      'Restablecer búsqueda y filtros',
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
                         for (final store in stores) StoreCard(store),
                       ],
                     ),
@@ -516,7 +652,7 @@ class _HomePageState extends State<HomePage> with PageActions {
             padding: const EdgeInsets.all(9),
             decoration: BoxDecoration(
               color: selectedCategory == string(c['id'])
-                  ? const Color(0xFFD0E6B5)
+                  ? brandSoft
                   : Colors.white,
               borderRadius: BorderRadius.circular(22),
             ),

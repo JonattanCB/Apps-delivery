@@ -44,16 +44,19 @@ void main() {
         );
         Color background(String key) =>
             tester.widget<ColoredBox>(find.byKey(Key(key))).color;
-        expect(background('system-status-background'), primary);
+        expect(background('system-status-background'), canvas);
         await tester.tap(find.text('Abrir diálogo'));
         await tester.pumpAndSettle();
-        final dimmed = Color.alphaBlend(Colors.black54, Colors.white);
+        final dimmed = Color.alphaBlend(
+          Colors.black54,
+          white ? Colors.white : canvas,
+        );
         expect(background('system-status-background'), dimmed);
         expect(background('system-navigation-background'), dimmed);
         await tester.tap(find.text('Cerrar diálogo'));
         await tester.pumpAndSettle();
-        expect(background('system-status-background'), primary);
-        expect(background('system-navigation-background'), Colors.white);
+        expect(background('system-status-background'), canvas);
+        expect(background('system-navigation-background'), canvas);
         await tester.pumpWidget(const SizedBox.shrink());
         observer.dispose();
       },

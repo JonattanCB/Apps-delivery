@@ -22,7 +22,7 @@ class _WalletPageState extends State<WalletPage> {
       month = TextEditingController(),
       year = TextEditingController(),
       cvv = TextEditingController();
-  String method = 'bank_account';
+  bool gatewayReady = false;
   bool recharge = false, pendingOnly = false;
   OpenpayController? gateway;
   @override
@@ -43,11 +43,18 @@ class _WalletPageState extends State<WalletPage> {
       'openpay_sandbox': config['sandbox'],
     });
     unawaited(
-      gateway!.initialize().catchError((_) {
-        if (mounted) {
-          notice(context, 'No se pudo cargar el servicio de tarjetas.');
-        }
-      }),
+      gateway!
+          .initialize()
+          .then((_) {
+            if (mounted) setState(() => gatewayReady = true);
+          })
+          .catchError((Object _) {
+            gateway?.dispose();
+            gateway = null;
+            if (mounted) {
+              setState(() => gatewayReady = false);
+            }
+          }),
     );
   }
 
@@ -67,6 +74,12 @@ class _WalletPageState extends State<WalletPage> {
                 ? data['pending_commission_details']
                 : data['recent_movements'],
           );
+          final history = rows(data['credit_payments']).where(
+            (p) =>
+                c.payment == null || p['charge_id'] != c.payment!['charge_id'],
+          );
+          final canRecharge =
+              c.cardRechargeAvailable && number(data['max_recharge']) >= 10;
           return ListView(
             padding: const EdgeInsets.all(20),
             physics: const AlwaysScrollableScrollPhysics(),
@@ -81,7 +94,9 @@ class _WalletPageState extends State<WalletPage> {
                 badge: 'MI CRÉDITO',
                 badgeIcon: Icons.account_balance_wallet_rounded,
                 icon: Icons.savings_outlined,
-                subtitle: truth(data['credit_usable'])
+                subtitle:
+                    truth(data['credit_usable']) &&
+                        number(data['current_credit']) > 0
                     ? 'Crédito activo para aceptar pedidos'
                     : 'Revisa tu crédito para seguir repartiendo',
               ),
@@ -108,13 +123,28 @@ class _WalletPageState extends State<WalletPage> {
               ),
               const SizedBox(height: 20),
               FilledButton.icon(
-                onPressed: () => setState(() => recharge = !recharge),
+                onPressed: !canRecharge || c.busy
+                    ? null
+                    : () {
+                        if (!recharge) setupGateway(data);
+                        setState(() => recharge = !recharge);
+                      },
                 icon: Icon(
                   recharge ? Icons.close_rounded : Icons.add_circle_outline,
                 ),
                 label: Text(recharge ? 'Cerrar recarga' : 'Recargar crédito'),
               ),
-              if (recharge)
+              if (!canRecharge)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Text(
+                    !c.cardRechargeAvailable
+                        ? 'Las recargas con tarjeta están temporalmente deshabilitadas.'
+                        : 'El saldo disponible para recargar es menor al mínimo de ${app.currency}10.',
+                    style: const TextStyle(color: muted),
+                  ),
+                ),
+              if (recharge && canRecharge)
                 Section(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -131,110 +161,92 @@ class _WalletPageState extends State<WalletPage> {
                           decimal: true,
                         ),
                       ),
-                      DropdownButtonFormField<String>(
-                        isExpanded: true,
-                        initialValue: method,
-                        decoration: const InputDecoration(
-                          labelText: 'Método de pago',
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'bank_account',
-                            child: Text('Transferencia SPEI'),
+                      const Info(
+                        'Método de pago',
+                        'Tarjeta de crédito o débito',
+                        icon: Icons.credit_card,
+                      ),
+                      Entry(holder, 'Titular de la tarjeta'),
+                      Entry(
+                        card,
+                        'Número de tarjeta',
+                        type: TextInputType.number,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Entry(
+                              month,
+                              'Mes',
+                              type: TextInputType.number,
+                            ),
                           ),
-                          DropdownMenuItem(
-                            value: 'store',
-                            child: Text('QR / Paynet'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'card',
-                            child: Text('Tarjeta'),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Entry(
+                              year,
+                              'Año',
+                              type: TextInputType.number,
+                            ),
                           ),
                         ],
-                        onChanged: (v) {
-                          setState(() => method = v ?? 'bank_account');
-                          if (method == 'card') {
-                            setupGateway(data);
-                            setState(() {});
-                          }
-                        },
                       ),
-                      const SizedBox(height: 20),
-                      if (method == 'card') ...[
-                        Entry(holder, 'Titular de la tarjeta'),
-                        Entry(
-                          card,
-                          'Número de tarjeta',
-                          type: TextInputType.number,
+                      Entry(
+                        cvv,
+                        'CVV',
+                        secret: true,
+                        type: TextInputType.number,
+                      ),
+                      if (gateway != null) gateway!.view,
+                      if (gateway == null)
+                        OutlinedButton.icon(
+                          onPressed: () => setState(() => setupGateway(data)),
+                          icon: const Icon(Icons.refresh),
+                          label: const Text(
+                            'Volver a conectar con el servicio de tarjetas',
+                          ),
                         ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Entry(
-                                month,
-                                'Mes',
-                                type: TextInputType.number,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Entry(
-                                year,
-                                'Año',
-                                type: TextInputType.number,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Entry(
-                          cvv,
-                          'CVV',
-                          secret: true,
-                          type: TextInputType.number,
-                        ),
-                        if (gateway != null) gateway!.view,
-                      ],
                       FilledButton(
-                        onPressed: c.busy
+                        onPressed: c.busy || !gatewayReady
                             ? null
                             : () async {
+                                final value = inputAmount(amountInput.text);
+                                try {
+                                  c.validateAmount(value);
+                                } catch (e) {
+                                  notice(context, e);
+                                  return;
+                                }
                                 if (!await confirm(
                                   context,
                                   'Generar recarga',
-                                  'Se generará un pago por ${app.currency}${amount(inputAmount(amountInput.text))} con el método seleccionado.',
+                                  'Se generará un pago por ${app.currency}${amount(inputAmount(amountInput.text))} con tu tarjeta.',
                                 )) {
                                   return;
                                 }
                                 if (!context.mounted) return;
                                 await act(context, c, () async {
-                                  Json token = {};
-                                  if (method == 'card') {
-                                    setupGateway(data);
-                                    token = await gateway!.tokenize({
-                                      'holder_name': holder.text.trim(),
-                                      'card_number': card.text.replaceAll(
-                                        RegExp(r'\D'),
-                                        '',
-                                      ),
-                                      'expiration_month': month.text.padLeft(
-                                        2,
-                                        '0',
-                                      ),
-                                      'expiration_year': year.text.length > 2
-                                          ? year.text.substring(
-                                              year.text.length - 2,
-                                            )
-                                          : year.text,
-                                      'cvv2': cvv.text,
-                                    });
-                                  }
-                                  await c.create(
-                                    inputAmount(amountInput.text),
-                                    method,
-                                    token: token,
-                                  );
+                                  final token = await gateway!.tokenize({
+                                    'holder_name': holder.text.trim(),
+                                    'card_number': card.text.replaceAll(
+                                      RegExp(r'\D'),
+                                      '',
+                                    ),
+                                    'expiration_month': month.text.padLeft(
+                                      2,
+                                      '0',
+                                    ),
+                                    'expiration_year': year.text.length > 2
+                                        ? year.text.substring(
+                                            year.text.length - 2,
+                                          )
+                                        : year.text,
+                                    'cvv2': cvv.text,
+                                  });
+                                  await c.create(value, 'card', token: token);
                                   cvv.clear();
                                   card.clear();
+                                  if (mounted) setState(() => recharge = false);
                                 }, success: 'Recarga generada.');
                               },
                         child: const Text('Generar pago seguro'),
@@ -243,10 +255,9 @@ class _WalletPageState extends State<WalletPage> {
                   ),
                 ),
               if (c.payment != null) paymentCard(context, c, c.payment!),
-              if (rows(data['credit_payments']).isNotEmpty) ...[
+              if (history.isNotEmpty) ...[
                 const Heading('Recargas recientes'),
-                for (final payment in rows(data['credit_payments']))
-                  paymentCard(context, c, payment),
+                for (final payment in history) paymentCard(context, c, payment),
               ],
               const Heading('Movimientos de crédito'),
               Wrap(
@@ -269,6 +280,17 @@ class _WalletPageState extends State<WalletPage> {
                   ),
                 ],
               ),
+              if (data['deposit_account'] is String &&
+                  present(data['deposit_account']))
+                Section(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Heading('Datos para depósito'),
+                      SelectableText(string(data['deposit_account'])),
+                    ],
+                  ),
+                ),
               if (data['deposit_account'] is Map)
                 Section(
                   child: Column(
@@ -299,6 +321,16 @@ class _WalletPageState extends State<WalletPage> {
                         'Monto',
                         '${app.currency}${amount(movement['pending_amount'] ?? movement['total'])}',
                       ),
+                      if (number(movement['monto_descontado']) > 0)
+                        Info(
+                          'Descuento del crédito',
+                          '${app.currency}${amount(movement['monto_descontado'])}',
+                        ),
+                      if (present(movement['saldo_nuevo']))
+                        Info(
+                          'Saldo después del movimiento',
+                          '${app.currency}${amount(movement['saldo_nuevo'])}',
+                        ),
                       if (present(movement['credit_status_label']))
                         Text(
                           string(movement['credit_status_label']),
@@ -367,14 +399,30 @@ class _WalletPageState extends State<WalletPage> {
 
   Widget paymentCard(BuildContext context, WalletController c, Json payment) {
     final app = AppScope.read(context);
+    final status = string(payment['status']).toLowerCase();
+    final credited = truth(payment['credited']);
+    final terminal = [
+      'failed',
+      'cancelled',
+      'canceled',
+      'refunded',
+      'chargeback',
+    ].contains(status);
+    final title = credited
+        ? 'Recarga acreditada'
+        : switch (status) {
+            'failed' => 'Recarga rechazada',
+            'cancelled' || 'canceled' => 'Recarga cancelada',
+            'refunded' || 'chargeback' => 'Recarga revertida',
+            'completed' => 'Pago confirmado, pendiente de abono',
+            _ => 'Recarga pendiente',
+          };
     return Section(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            truth(payment['credited'])
-                ? 'Recarga acreditada'
-                : 'Recarga pendiente',
+            title,
             style: const TextStyle(
               color: primary,
               fontWeight: FontWeight.w700,
@@ -394,14 +442,16 @@ class _WalletPageState extends State<WalletPage> {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: SelectableText('${field.$1}: ${field.$2}'),
               ),
-          if (present(payment['qr_image']) && !truth(payment['credited']))
+          if (present(payment['qr_image']) && !credited && !terminal)
             Image.network(
               app.config.asset(payment['qr_image']),
               height: 180,
               errorBuilder: (_, _, _) =>
                   const Text('Abre la ficha para ver el código de pago.'),
             ),
-          if (present(payment['redirect_url'] ?? payment['barcode_url']))
+          if (!terminal &&
+              !credited &&
+              present(payment['redirect_url'] ?? payment['barcode_url']))
             OutlinedButton(
               onPressed: () => openLink(
                 context,
@@ -412,7 +462,7 @@ class _WalletPageState extends State<WalletPage> {
               child: const Text('Abrir ficha de pago'),
             ),
           const SizedBox(height: 10),
-          if (!truth(payment['credited']))
+          if (!credited && !terminal)
             FilledButton(
               onPressed: c.busy
                   ? null

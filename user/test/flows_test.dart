@@ -35,7 +35,8 @@ Future<void> mount(WidgetTester tester, AppController app, String route) async {
       'assets/b.jpeg',
       'assets/res.png',
       'assets/gro.png',
-      'assets/brand/logo.png',
+      'assets/brand/altoke-logo.png',
+      'assets/brand/altoke-hero.jpg',
     ]) {
       await precacheImage(AssetImage(asset), context);
     }

@@ -71,7 +71,7 @@ class _SignupPageState extends State<SignupPage> {
               padding: const EdgeInsets.all(24),
               children: [
                 const Heading(
-                  'Empieza a vender con D’todo!',
+                  'Empieza a vender con Altoke',
                   subtitle: 'Completa los datos de tu negocio. La cuenta se revisará antes de habilitarse.',
                 ),
                 Entry(name, 'Nombre de la tienda', required: true),

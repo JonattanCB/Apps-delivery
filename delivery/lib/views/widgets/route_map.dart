@@ -498,7 +498,7 @@ class _RouteMapState extends State<RouteMap> {
                       Polyline(
                         polylineId: const PolylineId('navigation-route-border'),
                         points: visiblePoints,
-                        color: Colors.white,
+                        color: const Color(0xFF344111),
                         width: 10,
                         zIndex: 1,
                         startCap: Cap.roundCap,
@@ -534,7 +534,7 @@ class _RouteMapState extends State<RouteMap> {
               )
             else
               Container(
-                color: const Color(0xFFF0F4EF),
+                color: canvas,
                 padding: EdgeInsets.fromLTRB(26, 36, 26, 24),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -585,7 +585,7 @@ class _RouteMapState extends State<RouteMap> {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: surface,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -605,7 +605,7 @@ class _RouteMapState extends State<RouteMap> {
                 child: FloatingActionButton.small(
                   heroTag: null,
                   tooltip: 'Centrar mi ubicación',
-                  backgroundColor: Colors.white,
+                  backgroundColor: surface,
                   foregroundColor: primary,
                   onPressed: () {
                     if (nav.route != null) {

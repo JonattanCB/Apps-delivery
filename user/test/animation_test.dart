@@ -19,7 +19,7 @@ void main() {
     await icons.load();
   });
   testWidgets(
-    'El inicio muestra D’todo fijo y continúa sin animación de pedido',
+    'El inicio muestra Altoke y continúa sin animación de pedido',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
@@ -37,7 +37,7 @@ void main() {
       final logoContext = tester.element(find.byType(JalateApp));
       await tester.runAsync(
         () => precacheImage(
-          const AssetImage('assets/brand/logo.png'),
+          const AssetImage('assets/brand/altoke-logo.png'),
           logoContext,
         ),
       );

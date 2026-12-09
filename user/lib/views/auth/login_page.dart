@@ -75,7 +75,7 @@ class _LoginPageState extends State<LoginPage> with PageActions {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: ColoredBox(
-                color: Colors.white,
+                color: brandSurface,
                 child: Column(
                   children: [
                     const RepaintBoundary(child: _LoginHeader()),
@@ -87,7 +87,7 @@ class _LoginPageState extends State<LoginPage> with PageActions {
                         width: double.infinity,
                         padding: const EdgeInsets.fromLTRB(26, 24, 26, 5),
                         decoration: const BoxDecoration(
-                          color: Colors.white,
+                          color: brandSurface,
                           borderRadius: BorderRadius.vertical(
                             top: Radius.circular(30),
                           ),
@@ -204,10 +204,7 @@ class _LoginPageState extends State<LoginPage> with PageActions {
                                     ),
                                   ],
                                 ),
-                                const Divider(
-                                  height: 24,
-                                  color: Color(0xFFF6F9F2),
-                                ),
+                                const Divider(height: 24, color: brandSurface),
                                 SizedBox(
                                   width: double.infinity,
                                   child: TextButton.icon(
@@ -256,7 +253,7 @@ class _LoginHeader extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [brandPrimary, brandDark],
+        colors: [Color(0xFF063C22), Color(0xFF0D1112)],
       ),
     ),
     child: Stack(
@@ -310,7 +307,7 @@ class _LoginHeader extends StatelessWidget {
                       height: 92,
                       padding: const EdgeInsets.all(13),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: brandSurface,
                         borderRadius: BorderRadius.circular(26),
                         boxShadow: const [
                           BoxShadow(
@@ -321,13 +318,13 @@ class _LoginHeader extends StatelessWidget {
                         ],
                       ),
                       child: const AppImage(
-                        'assets/brand/logo.png',
+                        'assets/brand/altoke-logo.png',
                         fit: BoxFit.contain,
                       ),
                     ),
                     const SizedBox(height: 13),
                     const Text(
-                      'D’todo!',
+                      'Altoke',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -336,9 +333,9 @@ class _LoginHeader extends StatelessWidget {
                       ),
                     ),
                     const Text(
-                      'Delivery Huancayo · De todo, a tu puerta',
+                      'Lo quieres, lo tienes.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: brandSoft, fontSize: 11),
+                      style: TextStyle(color: brandLime, fontSize: 11),
                     ),
                   ],
                 ),

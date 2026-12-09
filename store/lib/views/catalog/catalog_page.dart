@@ -70,9 +70,6 @@ class _CatalogPageState extends State<CatalogPage> {
                   ChoiceChip(
                     label: const Text('Todas las categorías'),
                     selected: category.isEmpty,
-                    labelStyle: TextStyle(
-                      color: category.isEmpty ? Colors.white : dark,
-                    ),
                     onSelected: (_) => setState(() => category = ''),
                   ),
                   for (final cat in c.categories)
@@ -81,9 +78,6 @@ class _CatalogPageState extends State<CatalogPage> {
                       child: ChoiceChip(
                         label: Text(cat.name),
                         selected: category == cat.id,
-                        labelStyle: TextStyle(
-                          color: category == cat.id ? Colors.white : dark,
-                        ),
                         onSelected: (_) => setState(() => category = cat.id),
                       ),
                     ),

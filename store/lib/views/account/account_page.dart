@@ -112,7 +112,7 @@ class AccountPage extends StatelessWidget {
                               size: 68,
                             ),
                           ),
-                          const Positioned(
+                          Positioned(
                             right: 0,
                             bottom: 0,
                             child: CircleAvatar(
@@ -120,7 +120,7 @@ class AccountPage extends StatelessWidget {
                               backgroundColor: primary,
                               child: Icon(
                                 Icons.camera_alt_outlined,
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.onPrimary,
                                 size: 15,
                               ),
                             ),
@@ -169,6 +169,42 @@ class AccountPage extends StatelessWidget {
               (Icons.category_outlined, 'Categorías del catálogo', '/category'),
               (Icons.card_membership_outlined, 'Mi suscripción', '/plan'),
             ]),
+            const Heading(
+              'Panel web',
+              subtitle: 'Accede con tu cuenta de comercio en el navegador.',
+            ),
+            Section(
+              child: Column(
+                children: [
+                  for (final (icon, name, path) in const [
+                    (
+                      Icons.account_balance_wallet_outlined,
+                      'Liquidaciones',
+                      'settlements',
+                    ),
+                    (Icons.bar_chart_outlined, 'Reporte de ventas', 'report'),
+                    (Icons.inventory_2_outlined, 'Inventario', 'item'),
+                    (
+                      Icons.point_of_sale_outlined,
+                      'Registrar venta',
+                      'order/add',
+                    ),
+                  ])
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(icon, color: primary),
+                      title: Text(name),
+                      trailing: const Icon(
+                        Icons.open_in_new,
+                        color: muted,
+                        size: 18,
+                      ),
+                      onTap: () =>
+                          openLink(context, app.config.storePortalPage(path)),
+                    ),
+                ],
+              ),
+            ),
             const Heading('Notificaciones'),
             Section(
               child: PushPreferences(

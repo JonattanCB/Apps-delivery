@@ -87,8 +87,8 @@ void main() {
     await a.api.accept('21');
     await a.api.decline('21');
     await a.api.startRide('21');
-    await a.api.pickup('21', '1234');
-    await a.api.complete({'order_id': 21, 'delivery_otp': '5678'});
+    await a.api.pickup('21', '123456');
+    await a.api.complete({'order_id': 21, 'delivery_otp': '567890'});
     await a.api.earn();
     await a.api.profile();
     await a.api.updateLocation();
@@ -133,7 +133,10 @@ void main() {
     await c.load();
     await expectLater(c.start(), throwsA(isA<ApiException>()));
     await expectLater(c.pickup('x'), throwsA(isA<ApiException>()));
-    await c.pickup('1234');
+    final beforeCode = f.requests.length;
+    await expectLater(c.pickup('12345'), throwsA(isA<ApiException>()));
+    expect(f.requests.length, beforeCode);
+    await c.pickup('123456');
     expect(c.order!.status, 4);
     await c.start();
     expect(f.requests.where((r) => r.url.path.endsWith('startRide')), isEmpty);
@@ -141,7 +144,7 @@ void main() {
       c.complete(
         method: 'cash',
         paid: 10,
-        otp: '5678',
+        otp: '567890',
         note: '',
         decision: 'repartidor',
       ),
@@ -160,7 +163,7 @@ void main() {
     await c.complete(
       method: 'cash',
       paid: 120,
-      otp: '5678',
+      otp: '567890',
       note: 'Recibido',
       decision: 'repartidor',
     );
@@ -170,7 +173,7 @@ void main() {
     );
     final payload = jsonDecode(request.body);
     expect(payload['change_return_amount'], 10);
-    expect(payload['delivery_otp'], '5678');
+    expect(payload['delivery_otp'], '567890');
     expect(payload['decision'], 'repartidor');
     c.dispose();
     a.dispose();
@@ -188,7 +191,7 @@ void main() {
         () => c.complete(
           method: 'cash',
           paid: 120,
-          otp: '1111',
+          otp: '111111',
           note: '',
           decision: 'repartidor',
         ),
@@ -212,6 +215,12 @@ void main() {
         c.create(500, 'bank_account'),
         throwsA(isA<ApiException>()),
       );
+      expect(c.cardRechargeAvailable, isTrue);
+      await expectLater(
+        c.create(20, 'bank_account'),
+        throwsA(isA<ApiException>()),
+      );
+      await expectLater(c.create(20, 'card'), throwsA(isA<ApiException>()));
       await c.create(
         20,
         'card',

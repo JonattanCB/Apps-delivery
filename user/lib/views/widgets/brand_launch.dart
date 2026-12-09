@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
+import 'app_widgets.dart' show brandSoft, brandPrimary, muted;
 
 /// Identical startup presentation for customer and courier applications.
 class BrandLaunch extends StatelessWidget {
@@ -9,20 +10,20 @@ class BrandLaunch extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
     value: const SystemUiOverlayStyle(
-      statusBarColor: Color(0xFF006B2D),
+      statusBarColor: Color(0xFF0D1112),
       statusBarIconBrightness: Brightness.light,
       statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
+      systemNavigationBarColor: Color(0xFF0D1112),
+      systemNavigationBarIconBrightness: Brightness.light,
     ),
     child: Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFF0D1112),
       body: ColoredBox(
-        color: const Color(0xFF006B2D),
+        color: const Color(0xFF0D1112),
         child: SafeArea(
           bottom: false,
           child: ColoredBox(
-            color: Colors.white,
+            color: const Color(0xFF0D1112),
             child: LayoutBuilder(
               builder: (context, constraints) => Center(
                 child: SingleChildScrollView(
@@ -54,7 +55,7 @@ class BrandLaunchContent extends StatelessWidget {
         width: 32,
         height: 4,
         decoration: BoxDecoration(
-          color: const Color(0xFFB7D600),
+          color: brandPrimary,
           borderRadius: BorderRadius.circular(4),
         ),
       ),
@@ -66,7 +67,7 @@ class BrandLaunchContent extends StatelessWidget {
           fontFamily: 'Plus Jakarta Sans',
           fontSize: 13,
           height: 1.5,
-          color: Color(0xFF5D7062),
+          color: muted,
         ),
       ),
     ],
@@ -84,13 +85,13 @@ class BrandLaunchArtwork extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Semantics(
-          label: 'D’todo! Delivery Huancayo',
+          label: 'Altoke',
           image: true,
-          child: SvgPicture.asset(
-            'assets/brand/wordmark.svg',
+          child: Image.asset(
+            'assets/brand/altoke-logo.png',
             key: const Key('splash-logo'),
             width: 180,
-            height: 180 / 3,
+            height: 180,
             fit: BoxFit.contain,
             excludeFromSemantics: true,
           ),
@@ -100,7 +101,7 @@ class BrandLaunchArtwork extends StatelessWidget {
           key: const Key('splash-role'),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFFEFF7D5),
+            color: brandSoft,
             borderRadius: BorderRadius.circular(30),
           ),
           child: Row(
@@ -111,7 +112,7 @@ class BrandLaunchArtwork extends StatelessWidget {
                     ? Icons.delivery_dining_outlined
                     : Icons.shopping_bag_outlined,
                 size: 20,
-                color: const Color(0xFF03451F),
+                color: brandPrimary,
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -122,7 +123,7 @@ class BrandLaunchArtwork extends StatelessWidget {
                     fontFamily: 'Plus Jakarta Sans',
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF03451F),
+                    color: brandPrimary,
                   ),
                 ),
               ),

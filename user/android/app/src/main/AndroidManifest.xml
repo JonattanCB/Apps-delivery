@@ -10,7 +10,7 @@
          on tablets, desktop-class Android devices, or Android XR. -->
     <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
     <application
-        android:label="D’todo!"
+        android:label="Altoke"
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"

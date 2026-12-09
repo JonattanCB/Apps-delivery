@@ -62,27 +62,27 @@ void main() {
       final context = tester.element(find.byType(Scaffold).first);
       Color bar(String key) =>
           tester.widget<ColoredBox>(find.byKey(Key(key))).color;
-      expect(bar('system-status-background'), primary);
-      expect(bar('system-navigation-background'), const Color(0xFFF3F7F2));
+      expect(bar('system-status-background'), canvas);
+      expect(bar('system-navigation-background'), canvas);
       final answer = confirm(context, 'Confirmar', '¿Continuar?');
       await tester.pumpAndSettle();
       expect(
         bar('system-status-background'),
-        Color.alphaBlend(appModalScrim, primary),
+        Color.alphaBlend(appModalScrim, canvas),
       );
       expect(
         bar('system-navigation-background'),
-        Color.alphaBlend(appModalScrim, const Color(0xFFF3F7F2)),
+        Color.alphaBlend(appModalScrim, canvas),
       );
       await tester.tap(find.text('Cancelar'));
       await tester.pump();
       expect(
         bar('system-navigation-background'),
-        Color.alphaBlend(appModalScrim, const Color(0xFFF3F7F2)),
+        Color.alphaBlend(appModalScrim, canvas),
       );
       await tester.pumpAndSettle();
       expect(await answer, isFalse);
-      expect(bar('system-navigation-background'), const Color(0xFFF3F7F2));
+      expect(bar('system-navigation-background'), canvas);
       final sheet = appBottomSheet<void>(
         context,
         builder: (context) => TextButton(
@@ -93,13 +93,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         bar('system-navigation-background'),
-        Color.alphaBlend(appModalScrim, const Color(0xFFF3F7F2)),
+        Color.alphaBlend(appModalScrim, canvas),
       );
       await tester.tap(find.text('Cerrar hoja'));
       await tester.pumpAndSettle();
       await sheet;
-      expect(bar('system-status-background'), primary);
-      expect(bar('system-navigation-background'), const Color(0xFFF3F7F2));
+      expect(bar('system-status-background'), canvas);
+      expect(bar('system-navigation-background'), canvas);
       await tester.pumpWidget(const SizedBox.shrink());
       app.dispose();
     },

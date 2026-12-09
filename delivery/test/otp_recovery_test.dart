@@ -23,7 +23,7 @@ void main() {
         }
         return null;
       };
-      await c.pickup('0123');
+      await c.pickup('012345');
       expect(c.order!.status, 4);
       expect(
         f.requests.where((r) => r.url.path.endsWith('verify-pickup-otp')),
@@ -35,7 +35,7 @@ void main() {
               .lastWhere((r) => r.url.path.endsWith('verify-pickup-otp'))
               .body,
         )['otp'],
-        '0123',
+        '012345',
       );
       c.dispose();
       app.dispose();
@@ -59,7 +59,7 @@ void main() {
               headers: {'content-type': 'application/json; charset=utf-8'},
             )
           : null;
-      await expectLater(c.pickup('1234'), throwsA(isA<ApiException>()));
+      await expectLater(c.pickup('123456'), throwsA(isA<ApiException>()));
       expect(c.order!.status, 3);
       expect(
         f.requests.where((r) => r.url.path.endsWith('orderDetail')),
@@ -86,7 +86,7 @@ void main() {
     await c.complete(
       method: 'cash',
       paid: 120,
-      otp: '5678',
+      otp: '567890',
       note: '',
       decision: 'repartidor',
     );
@@ -109,47 +109,38 @@ void main() {
       f.intercept = (r) async => r.url.path.endsWith('verify-pickup-otp')
           ? http.Response('{}', 500)
           : null;
-      await expectLater(c.pickup('1234'), throwsA(isA<ApiException>()));
+      await expectLater(c.pickup('123456'), throwsA(isA<ApiException>()));
       expect(c.order!.status, 3);
       c.dispose();
       app.dispose();
     },
   );
-  test(
-    'Completar entrega solo con código OTP asume el total exacto a cobrar y limpia espacios',
-    () async {
-      final f = Fixture()
-        ..status = 4
-        ..pickupVerified = true;
-      final app = await f.app();
-      final c = OrderController(app, '21');
-      await c.load();
-      f.intercept = (r) async {
-        if (r.url.path.endsWith('complete-order')) {
-          final body = jsonDecode(r.body);
-          expect(body['delivery_otp'], '833124');
-          expect(body['customer_paid_amount'], c.order!.payable);
-          f.status = 5;
-          return http.Response(
-            jsonEncode({
-              'data': true,
-              'order': f.order,
-            }),
-            200,
-          );
-        }
-        return null;
-      };
-      await c.complete(
-        method: 'cash',
-        paid: 0,
-        otp: ' 833 124 ',
-        note: '',
-        decision: 'repartidor',
-      );
-      expect(c.order!.status, 5);
-      c.dispose();
-      app.dispose();
-    },
-  );
+  test('Completar entrega solo con código OTP asume el total exacto a cobrar y limpia espacios', () async {
+    final f = Fixture()
+      ..status = 4
+      ..pickupVerified = true;
+    final app = await f.app();
+    final c = OrderController(app, '21');
+    await c.load();
+    f.intercept = (r) async {
+      if (r.url.path.endsWith('complete-order')) {
+        final body = jsonDecode(r.body);
+        expect(body['delivery_otp'], '833124');
+        expect(body['customer_paid_amount'], c.order!.payable);
+        f.status = 5;
+        return http.Response(jsonEncode({'data': true, 'order': f.order}), 200);
+      }
+      return null;
+    };
+    await c.complete(
+      method: 'cash',
+      paid: 0,
+      otp: ' 833 124 ',
+      note: '',
+      decision: 'repartidor',
+    );
+    expect(c.order!.status, 5);
+    c.dispose();
+    app.dispose();
+  });
 }

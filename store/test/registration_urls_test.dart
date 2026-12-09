@@ -19,7 +19,22 @@ void main() {
           '$host/partners/business',
         );
         expect(config.apiUrl, '$host/api/store/');
+        expect(
+          config.storePortalPage('settlements').toString(),
+          '$host/store_login/settlements',
+        );
       }
     },
   );
+  test('store panel tools retain the configured deployment path', () {
+    final config = AppConfig({
+      'API_URL': 'https://example.test/altoke/api/',
+      'SITE_URL': 'https://example.test/altoke/',
+      'STORE_PORTAL_PATH': 'comercio/login',
+    });
+    expect(
+      config.storePortalPage('order/add').toString(),
+      'https://example.test/altoke/comercio/order/add',
+    );
+  });
 }

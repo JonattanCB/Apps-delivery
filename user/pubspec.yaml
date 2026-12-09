@@ -1,12 +1,14 @@
 name: user_app_flutter
-description: D’todo! Delivery Huancayo — aplicación de usuario en Flutter.
+description: Altoke para Android e iOS.
 publish_to: 'none'
-version: 1.0.5+9
+version: 1.0.6+10
 
 environment:
   sdk: ^3.13.7
 
 dependencies:
+  altoke_design:
+    path: ../packages/altoke_design
   flutter:
     sdk: flutter
   flutter_localizations:

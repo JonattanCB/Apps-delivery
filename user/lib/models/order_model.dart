@@ -38,3 +38,21 @@ const paymentLabels = {
   '3': 'Transferencia bancaria (SPEI)',
   '4': 'Pago en efectivo (Paynet)',
 };
+
+Uri? bankVerificationUri(dynamic url, dynamic status) {
+  if (![
+    '',
+    'in_progress',
+    'pending',
+    'charge_pending',
+  ].contains(string(status).toLowerCase())) {
+    return null;
+  }
+  final uri = Uri.tryParse(string(url));
+  return uri != null &&
+          uri.scheme == 'https' &&
+          uri.host.isNotEmpty &&
+          uri.userInfo.isEmpty
+      ? uri
+      : null;
+}

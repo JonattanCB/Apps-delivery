@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../models/alert_message.dart';
+import 'app_widgets.dart' show brandPrimary, muted;
 
 /// Common native push preference; never claims activation without OS permission.
 class PushPreferences extends StatefulWidget {
@@ -44,7 +45,7 @@ class _PushPreferencesState extends State<PushPreferences> {
     children: [
       const ListTile(
         contentPadding: EdgeInsets.zero,
-        leading: Icon(Icons.notifications_outlined, color: Color(0xFF006B2D)),
+        leading: Icon(Icons.notifications_outlined, color: brandPrimary),
         title: Text(
           'Avisos de pedidos',
           style: TextStyle(fontWeight: FontWeight.w700),
@@ -54,7 +55,7 @@ class _PushPreferencesState extends State<PushPreferences> {
       if (!widget.available) ...[
         const Text(
           'El servicio de avisos todavía no está configurado para esta app. Puedes seguir consultando tus pedidos.',
-          style: TextStyle(color: Color(0xFF5D7062), height: 1.5),
+          style: TextStyle(color: muted, height: 1.5),
         ),
         const SizedBox(height: 12),
         OutlinedButton.icon(
@@ -106,7 +107,7 @@ class _PushPreferencesState extends State<PushPreferences> {
           padding: const EdgeInsets.only(top: 8),
           child: Text(
             message!,
-            style: const TextStyle(color: Color(0xFF5D7062), height: 1.5),
+            style: const TextStyle(color: muted, height: 1.5),
           ),
         ),
     ],

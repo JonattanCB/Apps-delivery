@@ -1,6 +1,8 @@
+import 'package:altoke_design/altoke_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
+import 'ui.dart' show canvas, soft, muted, lime;
 
 /// Identical startup presentation for customer and courier applications.
 class BrandLaunch extends StatelessWidget {
@@ -9,31 +11,19 @@ class BrandLaunch extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
     value: const SystemUiOverlayStyle(
-      statusBarColor: Color(0xFF006B2D),
+      statusBarColor: canvas,
       statusBarIconBrightness: Brightness.light,
       statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
+      systemNavigationBarColor: canvas,
+      systemNavigationBarIconBrightness: Brightness.light,
     ),
     child: Scaffold(
-      backgroundColor: Colors.white,
-      body: ColoredBox(
-        color: const Color(0xFF006B2D),
-        child: SafeArea(
-          bottom: false,
-          child: ColoredBox(
-            color: Colors.white,
-            child: LayoutBuilder(
-              builder: (context, constraints) => Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 28,
-                    vertical: 32,
-                  ),
-                  child: BrandLaunchContent(courier: courier),
-                ),
-              ),
-            ),
+      backgroundColor: canvas,
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 32),
+            child: BrandLaunchContent(courier: courier),
           ),
         ),
       ),
@@ -54,7 +44,7 @@ class BrandLaunchContent extends StatelessWidget {
         width: 32,
         height: 4,
         decoration: BoxDecoration(
-          color: const Color(0xFFB7D600),
+          color: lime,
           borderRadius: BorderRadius.circular(4),
         ),
       ),
@@ -66,7 +56,7 @@ class BrandLaunchContent extends StatelessWidget {
           fontFamily: 'Plus Jakarta Sans',
           fontSize: 13,
           height: 1.5,
-          color: Color(0xFF5D7062),
+          color: muted,
         ),
       ),
     ],
@@ -83,24 +73,18 @@ class BrandLaunchArtwork extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(
-          label: 'D’todo! Delivery Huancayo',
-          image: true,
-          child: SvgPicture.asset(
-            'assets/brand/wordmark.svg',
-            key: const Key('splash-logo'),
-            width: 180,
-            height: 180 / 3,
-            fit: BoxFit.contain,
-            excludeFromSemantics: true,
-          ),
+        const AltokeWordmark(
+          key: Key('splash-logo'),
+          width: 190,
+          height: 66,
+          semanticsLabel: 'Altoke Delivery',
         ),
         const SizedBox(height: 24),
         Container(
           key: const Key('splash-role'),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFFEFF7D5),
+            color: soft,
             borderRadius: BorderRadius.circular(30),
           ),
           child: Row(
@@ -111,7 +95,7 @@ class BrandLaunchArtwork extends StatelessWidget {
                     ? Icons.delivery_dining_outlined
                     : Icons.shopping_bag_outlined,
                 size: 20,
-                color: const Color(0xFF03451F),
+                color: lime,
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -122,7 +106,7 @@ class BrandLaunchArtwork extends StatelessWidget {
                     fontFamily: 'Plus Jakarta Sans',
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF03451F),
+                    color: lime,
                   ),
                 ),
               ),

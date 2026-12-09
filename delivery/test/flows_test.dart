@@ -5,7 +5,48 @@ import 'package:delivery_flutter_new/views/widgets/ui.dart';
 
 import 'fixtures.dart';
 
+class OfflineCardFixture extends Fixture {
+  @override
+  Map<String, dynamic> get summary => {
+    ...super.summary,
+    'openpay': {
+      'enabled': false,
+      'merchant_id': 'test',
+      'public_key': 'public',
+    },
+    'deposit_account': 'Cuenta de prueba para depósitos',
+    'credit_payments': [
+      {
+        'charge_id': 'test-1',
+        'status': 'failed',
+        'credited': false,
+        'amount': 10,
+      },
+    ],
+  };
+}
+
 void main() {
+  testWidgets(
+    'La billetera respeta el estado de Openpay y muestra el depósito enviado por el servidor',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 2200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final app = await OfflineCardFixture().app();
+      await tester.pumpWidget(DeliveryApp(app: app, initialRoute: '/earn'));
+      await tester.pumpAndSettle();
+      final recharge = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Recargar crédito'),
+      );
+      expect(recharge.onPressed, isNull);
+      expect(find.text('Cuenta de prueba para depósitos'), findsOneWidget);
+      expect(find.text('Recarga rechazada'), findsOneWidget);
+      expect(find.text('Verificar pago'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+      app.dispose();
+    },
+  );
   testWidgets(
     'Abre directamente y la cabecera controla disponibilidad en las cuatro secciones',
     (tester) async {
@@ -99,7 +140,7 @@ void main() {
         of: entry,
         matching: find.byType(TextFormField),
       );
-      await tester.enterText(field, '1234');
+      await tester.enterText(field, '123456');
       final validate = find.text('Confirmar recojo e iniciar entrega');
       await tester.ensureVisible(validate);
       await tester.tap(validate);

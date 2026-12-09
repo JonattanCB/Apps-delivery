@@ -34,6 +34,17 @@ class OpenpayController {
   Future<void> _initialize() async {
     await _script(config.get('OPENPAY_JS_URL'));
     await _script(config.get('OPENPAY_DATA_JS_URL'));
+    sdk.setProperty('hostname'.toJS, 'https://api.openpay.pe/v1/'.toJS);
+    sdk.setProperty(
+      'sandboxHostname'.toJS,
+      'https://sandbox-api.openpay.pe/v1/'.toJS,
+    );
+    final device = sdk.getProperty<JSObject>('deviceData'.toJS);
+    device.setProperty('_hostname'.toJS, 'https://api.openpay.pe/'.toJS);
+    device.setProperty(
+      '_sandboxHostname'.toJS,
+      'https://sandbox-api.openpay.pe/'.toJS,
+    );
     sdk.callMethod<JSAny?>(
       'setId'.toJS,
       string(settings['openpay_merchant_id']).toJS,

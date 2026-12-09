@@ -6,7 +6,7 @@ const appSystemOverlay = SystemUiOverlayStyle(
   statusBarIconBrightness: Brightness.light,
   statusBarBrightness: Brightness.dark,
   systemNavigationBarColor: Colors.transparent,
-  systemNavigationBarIconBrightness: Brightness.dark,
+  systemNavigationBarIconBrightness: Brightness.light,
   systemNavigationBarDividerColor: Colors.transparent,
   systemStatusBarContrastEnforced: false,
   systemNavigationBarContrastEnforced: false,
@@ -115,8 +115,13 @@ class _AppSystemFrameState extends State<AppSystemFrame> {
         : color;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: appSystemOverlay.copyWith(
-        statusBarColor: surface(const Color(0xFF006B2D)),
+        statusBarColor: surface(const Color(0xFF0D1112)),
         systemNavigationBarColor: surface(contentBackground),
+        systemNavigationBarIconBrightness:
+            ThemeData.estimateBrightnessForColor(surface(contentBackground)) ==
+                Brightness.dark
+            ? Brightness.light
+            : Brightness.dark,
       ),
       child: _SystemModalScope(
         begin: beginModal,
@@ -126,7 +131,7 @@ class _AppSystemFrameState extends State<AppSystemFrame> {
             children: [
               ColoredBox(
                 key: const Key('system-status-background'),
-                color: surface(const Color(0xFF006B2D)),
+                color: surface(const Color(0xFF0D1112)),
                 child: SizedBox(height: padding.top, width: double.infinity),
               ),
               Expanded(
